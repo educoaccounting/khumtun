@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จุดคุ้มทุนและการตั้งราคา by EDUCO ACCOUNTING</title>
+<meta name="claude:search" content="เครื่องคิดจุดคุ้มทุนและตั้งราคาขายสำหรับร้านค้าออนไลน์ กรอกราคา ส่วนลด ค่าธรรมเนียมแพลตฟอร์ม ต้นทุน สินค้าตีกลับ VAT และประเภทภาษี แล้วเห็นกราฟจุดคุ้มทุน ราคาจากต้นทุนบวกกำไร และจุดคุ้มทุนกรณีมีสินค้าหลายชนิด หน้าสีเขียวขี้ม้า ชมพู และน้ำตาล คล้าย break-even calculator">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool for Thai shop owners, students and consulting sessions
+   IDEA the break-even chart a lecturer draws on the whiteboard, made live
+   PICTURE revenue and total cost lines crossing; on the pricing tab, one bar showing where each baht of the price goes
+   COLOUR white ground, olive band #566b34, brown ink #33261a, Chula pink #de5c8e for the point that matters
+   TYPE Prompt throughout
+   LAYOUT laptop: olive band with finding and figures, result left and inputs right; phone: finding, result, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17150f);--ink:light-dark(#33261a,#f1ebe2);--mut:light-dark(#6e5d4b,#bfb19f);--sky:light-dark(#566b34,#3a4a22);--skyt:light-dark(#e7eddb,#28321a);--org:#de5c8e;--orgt:light-dark(#fbe4ed,#4a2333);--line:light-dark(#e3dccf,#3a3226);--panel:light-dark(#f7f4ee,#211d15);--good:light-dark(#4b5e2b,#b8cc8c);--bad:light-dark(#8b4a1c,#e3a06c);--brn:light-dark(#8a6a4a,#c9a27c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Prompt,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#fff}
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:14px;margin-bottom:14px}
+.brand b{font-weight:600;font-size:16px}
+.bl{display:flex;align-items:center;gap:10px}
+.logo{width:50px;height:58px;object-fit:contain}
+.top h1{font-size:clamp(26px,4vw,42px);max-width:24ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;row-gap:0}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi strong{display:block;font:600 clamp(21px,2.5vw,28px)/1.2 Prompt,sans-serif}
+.kpi small{font-size:13px;color:var(--mut)}
+.kpi strong{text-align:right}
+.en{display:block;font-style:normal;font-size:12px;opacity:.85}
+.kpi.hot strong{color:var(--org)}
+.kp6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi{padding:10px 12px}.kpi strong{font-size:19px}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tabs button{font:500 15px Prompt,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:color-mix(in srgb,#fff 18%,transparent);color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.sample{font-size:13px;margin:10px 0 0;opacity:.9}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div class="brand"><span class="bl"><img class="logo" alt="โลโก้ Educo Accounting" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDE4IDMxMCAzNjAiIHdpZHRoPSIzMTAiIGhlaWdodD0iMzYwIj4KICA8ZGVmcz4KICAgIDxnIGlkPSJsZWFmIj48cGF0aCBkPSJNMCAwIEMgNiAtMTAgMTggLTEyIDI2IC02IEMgMTggMiA2IDQgMCAwIFoiIGZpbGw9IiMxZTdhNGUiLz48L2c+CiAgICA8ZyBpZD0icm9zZSI+CiAgICAgIDxjaXJjbGUgcj0iMjQiIGZpbGw9IiNmM2E5YzgiLz4KICAgICAgPGNpcmNsZSByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA2MDlhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTS0xNCAtNCBDIC0xMiAtMTYgOCAtMTggMTQgLTggQyAxOCAyIDEwIDE0IC0yIDE0IEMgLTEyIDE0IC0xNiA0IC0xMCAtMiBDIC00IC04IDggLTYgOCAyIEMgOCA4IDAgMTAgLTMgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA2MDlhIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L2c+CiAgPC9kZWZzPgoKICA8IS0tIHJpbmcgLS0+CiAgPGNpcmNsZSBjeD0iMjEyIiBjeT0iMjI2IiByPSIxNDIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSIyMTIiIGN5PSIyMjYiIHI9IjE0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA1NDhmIiBzdHJva2Utd2lkdGg9IjEzIi8+CgogIDwhLS0gdHJlZSB0cnVuayBhbmQgYnJhbmNoZXMgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTIxMiAzNTAgQyAyMTIgMzAwIDIxMCAyNzAgMjEyIDIzMCIgc3Ryb2tlLXdpZHRoPSIyMCIvPgogICAgPHBhdGggZD0iTTE5NiAzNTAgQyAxOTYgMzE4IDE5MCAzMDAgMTc2IDI4MiIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIyOCAzNTAgQyAyMjggMzE4IDIzNiAzMDAgMjUwIDI4MiIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIxMiAyNjAgQyAxOTAgMjQ2IDE2OCAyMzggMTQwIDIzNiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPHBhdGggZD0iTTIxMiAyNjAgQyAyMzYgMjQ2IDI1OCAyMzggMjg2IDIzNiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPHBhdGggZD0iTTIxMiAyMzIgQyAyMDYgMjAwIDIwNiAxNzYgMjEyIDE1MCIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIxMCAyMTQgQyAxODYgMjAwIDE2NCAxODYgMTUwIDE2NiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBkPSJNMjE0IDIxNCBDIDIzOCAyMDAgMjYwIDE4NiAyNzYgMTY4IiBzdHJva2Utd2lkdGg9IjgiLz4KICAgIDxwYXRoIGQ9Ik0xNzYgMjgyIEMgMTYwIDI4MCAxNDAgMjg2IDEyNCAzMDAiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTI1MCAyODIgQyAyNjYgMjgwIDI4NiAyODYgMzAyIDMwMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8cGF0aCBkPSJNMTUwIDE2NiBDIDE0NiAxNTIgMTQ4IDE0MiAxNTYgMTMyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0yNzYgMTY4IEMgMjgwIDE1NCAyNzggMTQ0IDI3MCAxMzQiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTE0MCAyMzYgQyAxMjggMjI4IDEyMiAyMTggMTIwIDIwNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNMjg2IDIzNiBDIDI5OCAyMjggMzA0IDIxOCAzMDYgMjA2IiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0yMTIgMTUwIEMgMjA0IDE0MCAyMDAgMTMwIDIwMiAxMTgiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTIxMiAxNTAgQyAyMjIgMTQwIDIyOCAxMzIgMjI4IDEyMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPC9nPgoKICA8IS0tIGxlYXZlcyAtLT4KICA8Zz48cGF0aCBkPSJNMTkzIDI0NSBMMTk2IDI0MiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzYgMjA5IEwyMzIgMjEyIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzNiAyMzggTDIzMSAyMzYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQ4IDI3OCBMMjQyIDI2OSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODEgMTU1IEwxODcgMTY4IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIxNSAyODUgTDIxNSAyNzQiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjIwIDE0MCBMMjE4IDE1NSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjIgMjI1IEwxMzggMjI1IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI1MCAyNDcgTDI0MyAyNDMiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ1IDI4MiBMMTU3IDI3MiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjQgMjA1IEwxNDAgMjA5IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NyAyNTAgTDE2NyAyNDYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjI0IDI0OSBMMjIxIDI0NSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOTQgMjA4IEwxOTcgMjExIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwMCAyMjUgTDIwMiAyMjUiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjc0IDI4MSBMMjYzIDI3MSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjEgMjIwIEwyMTkgMjIxIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE5OSAxNDEgTDIwMSAxNTciIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEzIDI2MyBMMjEyIDI1NiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNjYgMjU2IEwyNTYgMjUxIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzMyAyNjMgTDIyOSAyNTYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ3IDE1NiBMMTU5IDE2OCIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjkgMjk0IEwyMjYgMjgyIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI1NSAxMzYgTDI0OCAxNTIiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEyIDIzNiBMMjEyIDIzNSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMzcgMjQ3IEwxNTEgMjQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE4MSAxMzQgTDE4NiAxNTEiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU4IDI5NSBMMTY4IDI4MyIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzQgMjQ3IEwxODEgMjQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzNyAxNTEgTDIzMyAxNjQiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTA5IDIzOSBMMTI4IDIzNyIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOTQgMTI1IEwxOTcgMTQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkzIDI0NSkgcm90YXRlKDEzNSkgc2NhbGUoMC44MSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjEgMjUyKSByb3RhdGUoMjAxKSBzY2FsZSgxLjAyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNiAyMDkpIHJvdGF0ZSgtNDIpIHNjYWxlKDEuMDApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUwIDE3Mikgcm90YXRlKC05MCkgc2NhbGUoMS4wMCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzYgMjM4KSByb3RhdGUoNTgpIHNjYWxlKDAuOTgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDI5Mykgcm90YXRlKDcyKSBzY2FsZSgwLjg3KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OCAyNzgpIHJvdGF0ZSg3Mikgc2NhbGUoMS4wMSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjggMTY3KSByb3RhdGUoLTEyNykgc2NhbGUoMC45NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODEgMTU1KSByb3RhdGUoLTExOCkgc2NhbGUoMC45NSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzggMTM1KSByb3RhdGUoLTk2KSBzY2FsZSgwLjg1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxNSAyODUpIHJvdGF0ZSgxMjQpIHNjYWxlKDAuOTQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDIzMSkgcm90YXRlKC0xNSkgc2NhbGUoMC44NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjAgMTQwKSByb3RhdGUoLTEwMSkgc2NhbGUoMC45MykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDYgMTgxKSByb3RhdGUoLTE4MCkgc2NhbGUoMC45MSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjIgMjI1KSByb3RhdGUoLTE5NCkgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDMgMjY0KSByb3RhdGUoMTM4KSBzY2FsZSgwLjgxKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCAyNDcpIHJvdGF0ZSg2Nykgc2NhbGUoMC44OCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTkgMjczKSByb3RhdGUoMTMwKSBzY2FsZSgxLjA0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NSAyODIpIHJvdGF0ZSgxMjgpIHNjYWxlKDAuODkpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDE4OSkgcm90YXRlKC01KSBzY2FsZSgxLjA0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNCAyMDUpIHJvdGF0ZSgtMTYzKSBzY2FsZSgwLjk2KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MiAxNjIpIHJvdGF0ZSgtNzgpIHNjYWxlKDAuODgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDI1MCkgcm90YXRlKDE1Mikgc2NhbGUoMC45NikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODMgMjU4KSByb3RhdGUoMTMpIHNjYWxlKDAuOTgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI0IDI0OSkgcm90YXRlKDk4KSBzY2FsZSgwLjg2KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3OSAxODgpIHJvdGF0ZSgtMTI4KSBzY2FsZSgwLjgzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NCAyMDgpIHJvdGF0ZSgtMTUyKSBzY2FsZSgwLjk0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MyAxNTEpIHJvdGF0ZSgtMTgpIHNjYWxlKDAuODUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwIDIyNSkgcm90YXRlKC0xNDUpIHNjYWxlKDAuOTcpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU0IDE1Nikgcm90YXRlKC0yNykgc2NhbGUoMC44MikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzQgMjgxKSByb3RhdGUoNDQpIHNjYWxlKDAuODQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYzIDI2OSkgcm90YXRlKDE2Nikgc2NhbGUoMC45NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjEgMjIwKSByb3RhdGUoLTU5KSBzY2FsZSgxLjA1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxMiAyMTQpIHJvdGF0ZSgzMykgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTkgMTQxKSByb3RhdGUoLTEyNykgc2NhbGUoMC45OSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkgMTgzKSByb3RhdGUoLTE3MSkgc2NhbGUoMS4wMikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTMgMjYzKSByb3RhdGUoNjcpIHNjYWxlKDEuMDEpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDE3OSkgcm90YXRlKC01MSkgc2NhbGUoMC45NSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjYgMjU2KSByb3RhdGUoMTEpIHNjYWxlKDAuOTYpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk0IDI0Nykgcm90YXRlKC0zMCkgc2NhbGUoMC44OSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzMgMjYzKSByb3RhdGUoNDYpIHNjYWxlKDAuOTUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA5IDI1Mykgcm90YXRlKDQ2KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NyAxNTYpIHJvdGF0ZSgtODcpIHNjYWxlKDAuODQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI4IDI3MCkgcm90YXRlKDE3NSkgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjkgMjk0KSByb3RhdGUoNDcpIHNjYWxlKDAuODgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU1IDI5Nykgcm90YXRlKDQ3KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAxMzYpIHJvdGF0ZSgtNjUpIHNjYWxlKDEuMDApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTgzIDI2NCkgcm90YXRlKDE1Nikgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTIgMjM2KSByb3RhdGUoMTE0KSBzY2FsZSgwLjk1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMSAxMjQpIHJvdGF0ZSgtMTM3KSBzY2FsZSgxLjAxKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAyNDcpIHJvdGF0ZSgyMDMpIHNjYWxlKDAuOTYpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDI3MCkgcm90YXRlKDI3KSBzY2FsZSgxLjAzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MSAxMzQpIHJvdGF0ZSgtNjEpIHNjYWxlKDAuOTUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkzIDI5Mikgcm90YXRlKDYyKSBzY2FsZSgwLjkzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1OCAyOTUpIHJvdGF0ZSg5OCkgc2NhbGUoMC45MikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMTY3KSByb3RhdGUoLTEzNCkgc2NhbGUoMC44NikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzQgMjQ3KSByb3RhdGUoMTA3KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OSAxOTApIHJvdGF0ZSgtMjYpIHNjYWxlKDAuOTMpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjM3IDE1MSkgcm90YXRlKC00MCkgc2NhbGUoMS4wNSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDggMjk5KSByb3RhdGUoMTQxKSBzY2FsZSgwLjg4KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOSAyMzkpIHJvdGF0ZSgxNjgpIHNjYWxlKDAuOTQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA5IDIxMSkgcm90YXRlKC0yMDApIHNjYWxlKDEuMDMpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk0IDEyNSkgcm90YXRlKC03Mykgc2NhbGUoMS4wNCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNCAzMDApIHJvdGF0ZSgxNTApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjQgMzAwKSByb3RhdGUoMjAwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAyIDMwMCkgcm90YXRlKDMwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAyIDMwMCkgcm90YXRlKC0yMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMCAyMDYpIHJvdGF0ZSgyMzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAgMjA2KSByb3RhdGUoMTgwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA2IDIwNikgcm90YXRlKC01MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwNiAyMDYpIHJvdGF0ZSgwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU2IDEzMikgcm90YXRlKDI1MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1NiAxMzIpIHJvdGF0ZSgyMDApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzAgMTM0KSByb3RhdGUoLTcwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwIDEzNCkgcm90YXRlKC0yMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMiAxMTgpIHJvdGF0ZSgyNDApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjggMTIwKSByb3RhdGUoLTYwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDI3MCkgcm90YXRlKDE2MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3NiAyNzApIHJvdGF0ZSgyMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NiAzMDApIHJvdGF0ZSgxOTApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAgMzAwKSByb3RhdGUoLTEwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY4IDE4Nikgcm90YXRlKDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1OCAxODYpIHJvdGF0ZSgtMzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTIgMTk2KSByb3RhdGUoLTEwMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MCAyMzYpIHJvdGF0ZSgxNzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODYgMjM2KSByb3RhdGUoMTApIi8+CiAgPC9nPgoKICA8IS0tIHJvc2VzIC0tPgogIDx1c2UgaHJlZj0iI3Jvc2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMiAxNzYpIi8+CiAgPHVzZSBocmVmPSIjcm9zZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU4IDIxNCkgc2NhbGUoMS4wNSkiLz4KICA8dXNlIGhyZWY9IiNyb3NlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjggMjE4KSBzY2FsZSgxLjA1KSIvPgoKICA8IS0tIGhvcnNlIGhlYWQgcGVla2luZyBvdmVyIHRoZSByaW5nLCBmYWNpbmcgcmlnaHQgLS0+CiAgPGc+CiAgICA8cGF0aCBkPSJNMTE4IDYwIEMgMTAwIDc4IDg4IDExMCA5MiAxNTAgQyA5NiAxNzAgMTEyIDE3NiAxMzAgMTY4IEMgMTUwIDE2MCAxNjggMTUyIDE4NiAxNTAgQyAyMDAgMTQ4IDIxMCAxNDAgMjA2IDEyOCBDIDIwMiAxMTYgMTkwIDExMiAxODAgMTA4IEMgMTcwIDk4IDE2NCA4MiAxNjAgNjYgQyAxNTYgNTQgMTQ2IDQ2IDEzNiA0NiBDIDEyOCA0NiAxMjIgNTIgMTE4IDYwIFoiIGZpbGw9IiNiNDY1M2YiLz4KICAgIDxwYXRoIGQ9Ik0xMTggNjAgQyAxMDAgNzggODggMTEwIDkyIDE1MCBDIDk2IDE3MCAxMTIgMTc2IDEzMCAxNjggQyAxMTggMTUwIDExMiAxMjAgMTE2IDk2IEMgMTE4IDgyIDEyNCA3MCAxMzIgNjAgWiIgZmlsbD0iIzhmNGEyYSIvPgogICAgPGcgc3Ryb2tlPSIjN2EzZDIyIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjc1Ij4KICAgICAgPHBhdGggZD0iTTEwMCAxMDAgQyAxMDggMTA0IDExNCAxMTAgMTE2IDExOCIvPgogICAgICA8cGF0aCBkPSJNOTYgMTIyIEMgMTA0IDEyNiAxMTAgMTMyIDExMiAxNDAiLz4KICAgICAgPHBhdGggZD0iTTk4IDE0NCBDIDEwNiAxNDggMTEyIDE1NCAxMTQgMTYwIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMDYgODAgQyAxMTQgODQgMTE4IDkwIDEyMCA5OCIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTEzMiA1MCBMIDEyOCAyNiBMIDE0NiA0NCBaIiBmaWxsPSIjYTg1YTM3Ii8+CiAgICA8cGF0aCBkPSJNMTUwIDUyIEwgMTU4IDMwIEwgMTYyIDU2IFoiIGZpbGw9IiNiNDY1M2YiLz4KICAgIDxwYXRoIGQ9Ik0xNDggNjYgQyAxNTYgODAgMTY2IDk2IDE3OCAxMDggQyAxNzAgMTA0IDE2MiAxMDAgMTU2IDk2IEMgMTUwIDg2IDE0NiA3NiAxNDggNjYgWiIgZmlsbD0iI2Y0ZTZkOCIvPgogICAgPGVsbGlwc2UgY3g9IjE2MCIgY3k9IjgwIiByeD0iNSIgcnk9IjQiIGZpbGw9IiMyYjFhMTIiLz4KICAgIDxwYXRoIGQ9Ik0xODAgMTA4IEMgMTkyIDExMCAyMDQgMTE2IDIwNiAxMjggQyAyMDggMTQwIDE5OCAxNDggMTg2IDE1MCBDIDE4MiAxNDAgMTgwIDEyNCAxODAgMTA4IFoiIGZpbGw9IiM2ZTNhMjIiLz4KICAgIDxlbGxpcHNlIGN4PSIxOTYiIGN5PSIxMjgiIHJ4PSI0IiByeT0iMyIgZmlsbD0iIzJiMWExMiIvPgogIDwvZz4KCjwvc3ZnPgo="><b>EDUCO ACCOUNTING</b></span><span>LINE / โทร <span class="num">0939694599</span></span></div>
+  <h1 id="headline">ต้องขายให้ได้กี่ชิ้นถึงจะไม่ขาดทุน</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="kpis kp6" id="mkpis" hidden></div>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-tab="single" aria-selected="true">จุดคุ้มทุนกรณีมีสินค้าชนิดเดียว</button>
+   <button role="tab" data-tab="multi" aria-selected="false"><span class="trial-only" aria-hidden="true">🔒 </span>จุดคุ้มทุนกรณีมีสินค้าหลายชนิด</button>
+   <button role="tab" data-tab="price" aria-selected="false"><span class="trial-only" aria-hidden="true">🔒 </span>ตั้งราคาขาย</button>
+  </div>
+  <p class="sample">ตัวเลขที่เห็นตอนเปิดเป็นตัวอย่าง แก้ได้ทุกช่อง ระบบจำค่าล่าสุดไว้ในเครื่องนี้</p>
+ </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:360px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Prompt,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:10px 2px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sticky{position:sticky;top:0}
+@media(max-width:860px){.sticky{position:static}}
+.say{background:var(--panel);border-radius:14px;padding:12px 16px;margin-top:12px}
+.lines{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px}
+.lines span:nth-child(2n){text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lines .full{grid-column:1/-1;font-weight:400!important;text-align:left!important;color:var(--mut);font-size:14px}
+.copy{margin-top:10px}
+.scroll{overflow-x:auto}
+.pl{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.pl th,.pl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+.pl th:first-child,.pl td:first-child{text-align:left}
+.pl thead th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom}
+.pl tr.sum td{font-weight:600}
+</style>
+<section class="band trial-only" style="padding-bottom:0"><div class="wrap"><div class="steps3"><b>เริ่มใช้ใน 3 ขั้น</b><ol><li>กรอก "ข้อมูลกิจการ" 4 กล่องด้านล่าง: เป้าหมาย ค่าธรรมเนียม ต้นทุนคงที่ และภาษี</li><li>กรอกราคาขายและต้นทุนผันแปรของสินค้า</li><li>อ่านคำตอบบนแถบสีเขียวด้านบน</li></ol></div></div></section>
+<main class="band" id="p-single">
+ <div class="wrap main">
+  <section class="sticky">
+   <h2 style="font-size:22px">กราฟจุดคุ้มทุนต่อเดือน</h2>
+   <div class="legend"><span><i style="background:var(--good)"></i>รายได้จากการขาย (ไม่รวม VAT หลังส่วนลด)</span><span><i style="background:var(--ink)"></i>ต้นทุนรวม</span><span><i style="background:var(--org)"></i>จุดคุ้มทุน</span><span><i style="background:var(--mut);height:2px"></i>ยอดขายตามประมาณการ</span></div>
+   <div class="fig" id="fig"><svg id="chart" role="img" aria-label="กราฟจุดคุ้มทุน"></svg></div>
+   <div class="say"><div class="lines" id="say"></div><button class="btn copy" type="button" data-copy="single">คัดลอกผลลัพธ์</button></div>
+   <div class="scroll"><table class="pl" id="pl"></table></div>
+  </section>
+  <section id="inputs"></section>
+ </div>
+</main>
+
+<style>
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:8px}
+.hint{font-size:13px;color:var(--mut);margin:0 0 10px}
+.hint.vat{color:var(--ink);background:var(--skyt);border-radius:9px;padding:7px 10px}
+details.why{font-size:14px;margin:-4px 0 12px}
+details.why summary{cursor:pointer;color:var(--good);font-weight:500;min-height:32px;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::after{content:'▾';font-size:13px}
+details.why[open] summary::after{content:'▴'}
+details.why div{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:4px}
+details.why table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+details.why td,details.why th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+details.why td.r{text-align:right}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:8px;align-items:center;margin-bottom:8px}
+.row label{font-size:15px}
+.row label small{display:block;font-size:13px;color:var(--mut)}
+.unit{position:relative}
+.unit input,.unit select{width:100%}
+.unit em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mut);pointer-events:none}
+input,select{font:16px Prompt,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:9px;padding:9px 10px;min-height:44px}
+input[type=number],input.money{text-align:right;padding-right:2.6em}
+input::placeholder{color:color-mix(in srgb,var(--mut) 75%,transparent)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--org);outline-offset:1px}
+input[type=range]{width:100%;padding:0;border:0;min-height:30px;accent-color:var(--org);background:transparent}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:6px;margin-bottom:6px}
+.li:has(.x){grid-template-columns:minmax(0,1fr) 7.5em 36px}
+.x{border:0;background:transparent;color:var(--mut);font-size:22px;cursor:pointer;border-radius:9px;min-height:44px}
+.x:hover{background:var(--panel);color:var(--bad)}
+.btn{font:500 15px Prompt,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.tot{display:flex;justify-content:space-between;font-weight:600;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.rad label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.rad input[type=radio]{min-height:0;width:18px;height:18px;padding:0;margin:4px 0 0;flex:none;accent-color:var(--sky);cursor:pointer}
+.rad.off label{color:var(--mut)}
+input:disabled{opacity:.45;background:var(--panel);cursor:not-allowed}
+.auto{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut);padding:4px 2px}
+.taxnote{font-size:14px;background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:6px}
+.shoph{font-size:20px;margin:6px 0 12px;grid-column:1/-1}
+.c-tax .row{grid-template-columns:minmax(0,1fr) 11em}
+.c-tax select{text-align:center;text-align-last:center}
+.c-tax input[type=number]{text-align:center;padding-left:2.6em}
+#mshop #shopCards{display:grid;gap:0 18px;align-items:start;margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"h h h" "goal fc tax" "fee fc tax"}
+#mshop .shoph{grid-area:h}#mshop .c-goal{grid-area:goal}#mshop .c-fee{grid-area:fee}#mshop .c-fc{grid-area:fc}#mshop .c-tax{grid-area:tax}
+@media(max-width:1100px){#mshop #shopCards{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"h h" "goal fc" "fee fc" "tax fc"}}
+@media(max-width:700px){#mshop #shopCards{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"h" "goal" "fee" "fc" "tax"}}
+</style>
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{font:500 15px Prompt,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.big{font:600 clamp(40px,6vw,64px)/1 Prompt,sans-serif;color:var(--org);margin:6px 0 4px}
+.sub{font-size:16px;margin-bottom:6px}
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:16px 0 10px;background:var(--panel)}
+.stack i{display:block;height:100%}
+.keys{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;font-size:15px;align-items:center}
+.keys span:nth-child(3n+2),.keys span:nth-child(3n){text-align:right}
+.keys .ks{font-weight:600;border-top:1px solid var(--line);padding-top:3px}
+.keys b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.ladder{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}
+.ladder th,.ladder td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+.ladder th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom}
+.ladder th:first-child,.ladder td:first-child{text-align:left}
+.ladder tr.now td{background:var(--skyt);font-weight:600}
+.ladder tr.rec td{background:var(--orgt);font-weight:600}
+.ladder tr.comp td{border-top:2px solid var(--brn);border-bottom:2px solid var(--brn)}
+.ladder tr.comp td:first-child{border-left:2px solid var(--brn)}
+.ladder tr.comp td:last-child{border-right:2px solid var(--brn)}
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;margin-left:6px;background:var(--bg);font-weight:500;white-space:nowrap}
+.verdict{font-size:17px;font-weight:500;margin:6px 0}
+.value{background:var(--orgt);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px}
+</style>
+<section class="band" id="p-price" hidden>
+ <div class="wrap main">
+  <section class="sticky">
+   <h2 style="font-size:clamp(24px,3vw,32px)" id="phead">ควรตั้งราคาขายเท่าไหร่</h2>
+   <div class="card" style="margin-top:12px">
+    <div style="color:var(--mut);font-size:14px" id="recLbl">ราคาที่แนะนำ</div>
+    <div class="big num" id="recP">-</div>
+    <div class="sub" id="recSub"></div>
+    <div class="stack" id="stack"></div>
+    <div class="keys" id="keys"></div>
+    <details class="why" style="margin-top:12px"><summary>ต้นทุนเต็ม (Full Costing) คืออะไร</summary><div id="fullCost"></div></details>
+   </div>
+   <div class="say" style="margin-top:0"><div class="lines" id="psay"></div><button class="btn copy" type="button" data-copy="price">คัดลอกผลลัพธ์</button></div>
+   <div class="value free-only">ราคานี้ตั้งจากต้นทุน ถ้าอยากตั้งราคาตามคุณค่าที่ลูกค้ารับรู้ เช่นสินค้ามีจุดเด่น แบรนด์แข็งแรง หรือลูกค้ายอมจ่ายแพงกว่า ทักเราทาง LINE <span class="num">0939694599</span> ช่วยวางกลยุทธ์ราคาได้</div>
+  </section>
+  <section id="pinputs">
+   <div class="card" id="pcard">
+    <h3>ตั้งราคาจากอะไร</h3>
+    <div id="goalIn"></div>
+    <div class="row"><label for="fshare">สินค้านี้รับต้นทุนคงที่<small>กี่ % ของต้นทุนคงที่ทั้งร้าน ขายอย่างเดียวใส่ 100</small></label><div class="unit"><input type="number" inputmode="decimal" id="fshare" data-s="fshare"><em>%</em></div></div>
+    <details class="why"><summary>ใส่กี่ % ดี</summary><div>ถ้าร้านขายหลายสินค้า สินค้าตัวนี้ไม่ควรแบกต้นทุนคงที่ของทั้งร้านไว้คนเดียว ไม่อย่างนั้นราคาจะสูงเกินจริง ให้ใส่ตามสัดส่วนที่คาดว่าสินค้านี้จะขายได้ เช่นคาดว่าสินค้านี้ทำยอดขายได้ 30% ของร้าน ใส่ 30</div></details>
+    <div class="row"><label for="comp">ราคาคู่แข่ง<small id="compSm"></small></label><div class="unit"><input type="text" inputmode="decimal" class="money" id="comp" data-s="comp" placeholder="0"><em>บาท</em></div></div>
+    <div id="compOut"></div>
+   </div>
+  </section>
+ </div>
+ <div class="wrap" style="margin-top:8px">
+  <h3 style="font-size:20px;margin:8px 0 4px">ราคาขายตามกำไรที่ต้องการ</h3>
+  <p class="hint" id="lhint">คิดจากยอดขายตามประมาณการ แถวสีชมพูคือราคาที่แนะนำ แถวสีเขียวคือราคาที่ขายอยู่</p>
+  <div class="scroll"><table class="ladder" id="ladder"></table></div>
+ </div>
+</section>
+
+<style>
+.bars .b{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .t{height:20px;background:var(--skyt);border-radius:5px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--good);border-radius:5px}
+.bars .t i.n{background:var(--org)}
+.bars .b span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mt{border-collapse:collapse;font-size:14px;width:100%;min-width:820px}
+.mt.mr{min-width:640px;font-size:15px}
+.mt.mr td{padding:9px 8px}
+.mt.mr td.l{text-align:left}
+.mt.mr td.ctr{text-align:center}
+.mt.mr .rn{display:inline-block;text-align:right}
+.mt th,.mt td{border-bottom:1px solid var(--line);padding:5px;text-align:right}
+.mt th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom;text-align:center}
+.mt td input{min-height:38px;padding:6px 8px;font-size:15px;width:100%;text-align:right}
+.mt td input.nm{text-align:left}
+.mt td .unit input{padding-right:3em}
+.mt td.dbox input[type=text]{text-align:left}
+.mt td.c{background:var(--panel)}
+.mt tr.lossrow td{background:var(--orgt)}
+.mt .det{font:500 13px Prompt,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--good);border-radius:8px;padding:6px 8px;min-height:38px;cursor:pointer;white-space:nowrap}
+.mt tr.open .det{background:var(--sky);color:#fff;border-color:var(--sky)}
+.mt td.dbox{text-align:left;background:var(--skyt);padding:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 22px;max-width:980px}
+.msum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.msum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msum div{background:var(--panel);border-radius:12px;padding:10px 14px;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:2px}
+.msum span{display:block;font-size:13px;color:var(--mut)}
+.msum strong{font:600 21px/1.25 Prompt,sans-serif;text-align:right}
+.note{background:var(--orgt);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+</style>
+<section class="band trial-only" id="p-lock" hidden><div class="wrap"><div class="lockbox">
+ <p class="lk">🔒 มีในฉบับเต็ม "จุดคุ้มทุนและการตั้งราคา"</p>
+ <h2 id="lockT"></h2><ul id="lockL"></ul>
+ <p>ฉบับเต็มมีครบ 3 แท็บ พร้อมคู่มือการใช้งานละเอียด และทักถามได้ 30 วัน</p>
+ <p class="price"><b>ราคา 290 บาท</b></p>
+ <p><a class="btn pri" href="https://line.me/ti/p/~0939694599" target="_blank" rel="noopener">ทัก LINE ขอใช้ฉบับเต็ม</a> <span class="mut">LINE / โทร <span class="num">0939694599</span></span></p>
+ <p><button class="btn" type="button" data-tab="single">กลับไปแท็บสินค้าชนิดเดียว</button></p>
+</div></div></section>
+<section class="band" id="p-multi" hidden>
+ <div class="wrap">
+  <h2 hidden style="font-size:clamp(24px,3vw,34px)" id="mhead">จุดคุ้มทุนกรณีมีสินค้าหลายชนิด</h2>
+  <p class="hint" style="font-size:15px;margin-top:6px">กรอกสินค้าในตาราง แล้วกรอกต้นทุนคงที่ ค่าธรรมเนียม และภาษีของร้านด้านล่างตาราง คิดแบบกำไรส่วนเกินถัวเฉลี่ยตามสัดส่วนการขาย (Sales Mix) โดยสมมติว่าสัดส่วนการขายคงที่ตามยอดขายประมาณการ</p>
+  <div class="mgrid">
+   <div><h3 style="font-size:18px">กำไรส่วนเกิน (Contribution Margin) ต่อเดือนของแต่ละสินค้า</h3><div class="bars" id="mbars"></div></div>
+   <div class="say" style="margin-top:0"><div class="lines" id="msay"></div><button class="btn copy" type="button" data-copy="multi">คัดลอกผลลัพธ์</button></div>
+  </div>
+  <h3 style="font-size:18px;margin-top:22px">ตารางสินค้า</h3>
+  <div class="note" id="sampleNote"><span>สินค้าในตารางเป็นตัวอย่าง ลบแล้วใส่สินค้าของคุณได้เลย</span><button class="btn" type="button" id="clearP">ล้างสินค้าตัวอย่าง</button></div>
+  <p class="hint">กด "กรอกรายละเอียด" เพื่อแยกต้นทุนผันแปรทีละรายการ หรือพิมพ์ยอดรวมต่อชิ้นในตารางเลยก็ได้ · ส่วนลด % และค่าธรรมเนียม % ว่างไว้ = ใช้ค่าของร้าน</p>
+  <div class="scroll"><table class="mt" id="mt"></table></div>
+  <p><button class="btn" id="addP" type="button">+ เพิ่มสินค้า</button> <span class="mut" id="addMsg" hidden>เพิ่มได้สูงสุด 500 สินค้า</span></p>
+  <h3 style="font-size:18px;margin-top:22px">ผลวิเคราะห์จุดคุ้มทุนและกำไรที่ต้องการของสินค้าแต่ละชนิด</h3>
+  <p class="hint">คำนวณให้อัตโนมัติจากตารางสินค้า · แถวสีชมพู = ขายแล้วขาดทุนทุกชิ้น · อัตรากำไรส่วนเกินสีน้ำตาล = ต่ำกว่าครึ่งของค่าเฉลี่ย</p>
+  <div class="scroll"><table class="mt mr" id="mr"></table></div>
+  <div id="mshop"></div>
+ </div>
+</section>
+
+<style>
+.cta{background:var(--orgt);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:700px){.cta{grid-template-columns:minmax(0,1fr)}}
+.cta h2{font-size:clamp(22px,3vw,30px)}
+.cta p{margin:.5em 0 0}
+.contact{background:var(--bg);border-radius:12px;padding:14px 16px}
+.contact div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap}
+.contact a{color:var(--good);font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;max-width:90vw}
+.steps3{background:var(--panel);border-radius:14px;padding:12px 18px}.steps3 ol{margin:.3em 0 0;padding-left:1.4em}
+.lockbox{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel)}
+.lockbox .lk{color:var(--mut);margin:0 0 6px}.lockbox ul{padding-left:1.3em}.lockbox .price{font-size:20px}.lockbox .price s{color:var(--mut);font-size:16px}
+.btn.pri{background:var(--org);color:#fff;border-color:var(--org);text-decoration:none;display:inline-block}.mut{color:var(--mut);font-size:14px}
+.copybox{width:100%;min-height:160px;font:14px Prompt,sans-serif;margin-top:8px;border-radius:9px;padding:8px}
+</style>
+<section class="band free-only" style="padding-top:0">
+ <div class="wrap cta">
+  <div>
+   <h2>อยากให้ EDUCO ACCOUNTING ช่วยดูต้นทุนและราคาขายของร้านคุณ</h2>
+   <p>เครื่องมือนี้ทำโดยเพจ EDUCO ACCOUNTING กดปุ่ม "คัดลอกผลลัพธ์" แล้ววางในแชต LINE ได้เลย เรารับปรึกษาเรื่องต้นทุน การตั้งราคา และการวิเคราะห์ธุรกิจ และสอนบัญชีตัวต่อตัว</p>
+  </div>
+  <div class="contact">
+   <div><span class="bl"><img class="logo" style="width:40px;height:46px" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDE4IDMxMCAzNjAiIHdpZHRoPSIzMTAiIGhlaWdodD0iMzYwIj4KICA8ZGVmcz4KICAgIDxnIGlkPSJsZWFmIj48cGF0aCBkPSJNMCAwIEMgNiAtMTAgMTggLTEyIDI2IC02IEMgMTggMiA2IDQgMCAwIFoiIGZpbGw9IiMxZTdhNGUiLz48L2c+CiAgICA8ZyBpZD0icm9zZSI+CiAgICAgIDxjaXJjbGUgcj0iMjQiIGZpbGw9IiNmM2E5YzgiLz4KICAgICAgPGNpcmNsZSByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA2MDlhIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTS0xNCAtNCBDIC0xMiAtMTYgOCAtMTggMTQgLTggQyAxOCAyIDEwIDE0IC0yIDE0IEMgLTEyIDE0IC0xNiA0IC0xMCAtMiBDIC00IC04IDggLTYgOCAyIEMgOCA4IDAgMTAgLTMgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA2MDlhIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L2c+CiAgPC9kZWZzPgoKICA8IS0tIHJpbmcgLS0+CiAgPGNpcmNsZSBjeD0iMjEyIiBjeT0iMjI2IiByPSIxNDIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSIyMTIiIGN5PSIyMjYiIHI9IjE0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA1NDhmIiBzdHJva2Utd2lkdGg9IjEzIi8+CgogIDwhLS0gdHJlZSB0cnVuayBhbmQgYnJhbmNoZXMgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTIxMiAzNTAgQyAyMTIgMzAwIDIxMCAyNzAgMjEyIDIzMCIgc3Ryb2tlLXdpZHRoPSIyMCIvPgogICAgPHBhdGggZD0iTTE5NiAzNTAgQyAxOTYgMzE4IDE5MCAzMDAgMTc2IDI4MiIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIyOCAzNTAgQyAyMjggMzE4IDIzNiAzMDAgMjUwIDI4MiIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIxMiAyNjAgQyAxOTAgMjQ2IDE2OCAyMzggMTQwIDIzNiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPHBhdGggZD0iTTIxMiAyNjAgQyAyMzYgMjQ2IDI1OCAyMzggMjg2IDIzNiIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPHBhdGggZD0iTTIxMiAyMzIgQyAyMDYgMjAwIDIwNiAxNzYgMjEyIDE1MCIgc3Ryb2tlLXdpZHRoPSIxMSIvPgogICAgPHBhdGggZD0iTTIxMCAyMTQgQyAxODYgMjAwIDE2NCAxODYgMTUwIDE2NiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBkPSJNMjE0IDIxNCBDIDIzOCAyMDAgMjYwIDE4NiAyNzYgMTY4IiBzdHJva2Utd2lkdGg9IjgiLz4KICAgIDxwYXRoIGQ9Ik0xNzYgMjgyIEMgMTYwIDI4MCAxNDAgMjg2IDEyNCAzMDAiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTI1MCAyODIgQyAyNjYgMjgwIDI4NiAyODYgMzAyIDMwMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8cGF0aCBkPSJNMTUwIDE2NiBDIDE0NiAxNTIgMTQ4IDE0MiAxNTYgMTMyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0yNzYgMTY4IEMgMjgwIDE1NCAyNzggMTQ0IDI3MCAxMzQiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTE0MCAyMzYgQyAxMjggMjI4IDEyMiAyMTggMTIwIDIwNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNMjg2IDIzNiBDIDI5OCAyMjggMzA0IDIxOCAzMDYgMjA2IiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0yMTIgMTUwIEMgMjA0IDE0MCAyMDAgMTMwIDIwMiAxMTgiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTIxMiAxNTAgQyAyMjIgMTQwIDIyOCAxMzIgMjI4IDEyMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPC9nPgoKICA8IS0tIGxlYXZlcyAtLT4KICA8Zz48cGF0aCBkPSJNMTkzIDI0NSBMMTk2IDI0MiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzYgMjA5IEwyMzIgMjEyIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzNiAyMzggTDIzMSAyMzYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQ4IDI3OCBMMjQyIDI2OSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODEgMTU1IEwxODcgMTY4IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIxNSAyODUgTDIxNSAyNzQiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjIwIDE0MCBMMjE4IDE1NSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjIgMjI1IEwxMzggMjI1IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI1MCAyNDcgTDI0MyAyNDMiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ1IDI4MiBMMTU3IDI3MiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjQgMjA1IEwxNDAgMjA5IiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NyAyNTAgTDE2NyAyNDYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjI0IDI0OSBMMjIxIDI0NSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOTQgMjA4IEwxOTcgMjExIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwMCAyMjUgTDIwMiAyMjUiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjc0IDI4MSBMMjYzIDI3MSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjEgMjIwIEwyMTkgMjIxIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE5OSAxNDEgTDIwMSAxNTciIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEzIDI2MyBMMjEyIDI1NiIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNjYgMjU2IEwyNTYgMjUxIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzMyAyNjMgTDIyOSAyNTYiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ3IDE1NiBMMTU5IDE2OCIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjkgMjk0IEwyMjYgMjgyIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI1NSAxMzYgTDI0OCAxNTIiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEyIDIzNiBMMjEyIDIzNSIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMzcgMjQ3IEwxNTEgMjQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE4MSAxMzQgTDE4NiAxNTEiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU4IDI5NSBMMTY4IDI4MyIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzQgMjQ3IEwxODEgMjQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIzNyAxNTEgTDIzMyAxNjQiIHN0cm9rZT0iIzFlN2E0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTA5IDIzOSBMMTI4IDIzNyIgc3Ryb2tlPSIjMWU3YTRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xOTQgMTI1IEwxOTcgMTQzIiBzdHJva2U9IiMxZTdhNGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkzIDI0NSkgcm90YXRlKDEzNSkgc2NhbGUoMC44MSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjEgMjUyKSByb3RhdGUoMjAxKSBzY2FsZSgxLjAyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNiAyMDkpIHJvdGF0ZSgtNDIpIHNjYWxlKDEuMDApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUwIDE3Mikgcm90YXRlKC05MCkgc2NhbGUoMS4wMCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzYgMjM4KSByb3RhdGUoNTgpIHNjYWxlKDAuOTgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDI5Mykgcm90YXRlKDcyKSBzY2FsZSgwLjg3KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OCAyNzgpIHJvdGF0ZSg3Mikgc2NhbGUoMS4wMSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjggMTY3KSByb3RhdGUoLTEyNykgc2NhbGUoMC45NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODEgMTU1KSByb3RhdGUoLTExOCkgc2NhbGUoMC45NSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzggMTM1KSByb3RhdGUoLTk2KSBzY2FsZSgwLjg1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxNSAyODUpIHJvdGF0ZSgxMjQpIHNjYWxlKDAuOTQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDIzMSkgcm90YXRlKC0xNSkgc2NhbGUoMC44NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjAgMTQwKSByb3RhdGUoLTEwMSkgc2NhbGUoMC45MykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDYgMTgxKSByb3RhdGUoLTE4MCkgc2NhbGUoMC45MSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjIgMjI1KSByb3RhdGUoLTE5NCkgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDMgMjY0KSByb3RhdGUoMTM4KSBzY2FsZSgwLjgxKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCAyNDcpIHJvdGF0ZSg2Nykgc2NhbGUoMC44OCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTkgMjczKSByb3RhdGUoMTMwKSBzY2FsZSgxLjA0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NSAyODIpIHJvdGF0ZSgxMjgpIHNjYWxlKDAuODkpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDE4OSkgcm90YXRlKC01KSBzY2FsZSgxLjA0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNCAyMDUpIHJvdGF0ZSgtMTYzKSBzY2FsZSgwLjk2KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MiAxNjIpIHJvdGF0ZSgtNzgpIHNjYWxlKDAuODgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDI1MCkgcm90YXRlKDE1Mikgc2NhbGUoMC45NikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODMgMjU4KSByb3RhdGUoMTMpIHNjYWxlKDAuOTgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI0IDI0OSkgcm90YXRlKDk4KSBzY2FsZSgwLjg2KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3OSAxODgpIHJvdGF0ZSgtMTI4KSBzY2FsZSgwLjgzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NCAyMDgpIHJvdGF0ZSgtMTUyKSBzY2FsZSgwLjk0KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MyAxNTEpIHJvdGF0ZSgtMTgpIHNjYWxlKDAuODUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwIDIyNSkgcm90YXRlKC0xNDUpIHNjYWxlKDAuOTcpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU0IDE1Nikgcm90YXRlKC0yNykgc2NhbGUoMC44MikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzQgMjgxKSByb3RhdGUoNDQpIHNjYWxlKDAuODQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYzIDI2OSkgcm90YXRlKDE2Nikgc2NhbGUoMC45NykiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjEgMjIwKSByb3RhdGUoLTU5KSBzY2FsZSgxLjA1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxMiAyMTQpIHJvdGF0ZSgzMykgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTkgMTQxKSByb3RhdGUoLTEyNykgc2NhbGUoMC45OSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkgMTgzKSByb3RhdGUoLTE3MSkgc2NhbGUoMS4wMikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTMgMjYzKSByb3RhdGUoNjcpIHNjYWxlKDEuMDEpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDE3OSkgcm90YXRlKC01MSkgc2NhbGUoMC45NSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjYgMjU2KSByb3RhdGUoMTEpIHNjYWxlKDAuOTYpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk0IDI0Nykgcm90YXRlKC0zMCkgc2NhbGUoMC44OSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzMgMjYzKSByb3RhdGUoNDYpIHNjYWxlKDAuOTUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA5IDI1Mykgcm90YXRlKDQ2KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NyAxNTYpIHJvdGF0ZSgtODcpIHNjYWxlKDAuODQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI4IDI3MCkgcm90YXRlKDE3NSkgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjkgMjk0KSByb3RhdGUoNDcpIHNjYWxlKDAuODgpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU1IDI5Nykgcm90YXRlKDQ3KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAxMzYpIHJvdGF0ZSgtNjUpIHNjYWxlKDEuMDApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTgzIDI2NCkgcm90YXRlKDE1Nikgc2NhbGUoMC45MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTIgMjM2KSByb3RhdGUoMTE0KSBzY2FsZSgwLjk1KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMSAxMjQpIHJvdGF0ZSgtMTM3KSBzY2FsZSgxLjAxKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAyNDcpIHJvdGF0ZSgyMDMpIHNjYWxlKDAuOTYpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDI3MCkgcm90YXRlKDI3KSBzY2FsZSgxLjAzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MSAxMzQpIHJvdGF0ZSgtNjEpIHNjYWxlKDAuOTUpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkzIDI5Mikgcm90YXRlKDYyKSBzY2FsZSgwLjkzKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1OCAyOTUpIHJvdGF0ZSg5OCkgc2NhbGUoMC45MikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMTY3KSByb3RhdGUoLTEzNCkgc2NhbGUoMC44NikiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzQgMjQ3KSByb3RhdGUoMTA3KSBzY2FsZSgwLjkyKSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OSAxOTApIHJvdGF0ZSgtMjYpIHNjYWxlKDAuOTMpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjM3IDE1MSkgcm90YXRlKC00MCkgc2NhbGUoMS4wNSkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDggMjk5KSByb3RhdGUoMTQxKSBzY2FsZSgwLjg4KSIvPjx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOSAyMzkpIHJvdGF0ZSgxNjgpIHNjYWxlKDAuOTQpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA5IDIxMSkgcm90YXRlKC0yMDApIHNjYWxlKDEuMDMpIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk0IDEyNSkgcm90YXRlKC03Mykgc2NhbGUoMS4wNCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNCAzMDApIHJvdGF0ZSgxNTApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjQgMzAwKSByb3RhdGUoMjAwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAyIDMwMCkgcm90YXRlKDMwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAyIDMwMCkgcm90YXRlKC0yMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMCAyMDYpIHJvdGF0ZSgyMzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAgMjA2KSByb3RhdGUoMTgwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA2IDIwNikgcm90YXRlKC01MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwNiAyMDYpIHJvdGF0ZSgwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU2IDEzMikgcm90YXRlKDI1MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1NiAxMzIpIHJvdGF0ZSgyMDApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzAgMTM0KSByb3RhdGUoLTcwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcwIDEzNCkgcm90YXRlKC0yMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMiAxMTgpIHJvdGF0ZSgyNDApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjggMTIwKSByb3RhdGUoLTYwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwIDI3MCkgcm90YXRlKDE2MCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3NiAyNzApIHJvdGF0ZSgyMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NiAzMDApIHJvdGF0ZSgxOTApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAgMzAwKSByb3RhdGUoLTEwKSIvPgogICAgPHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY4IDE4Nikgcm90YXRlKDIxMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1OCAxODYpIHJvdGF0ZSgtMzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTIgMTk2KSByb3RhdGUoLTEwMCkiLz4KICAgIDx1c2UgaHJlZj0iI2xlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MCAyMzYpIHJvdGF0ZSgxNzApIi8+CiAgICA8dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODYgMjM2KSByb3RhdGUoMTApIi8+CiAgPC9nPgoKICA8IS0tIHJvc2VzIC0tPgogIDx1c2UgaHJlZj0iI3Jvc2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMiAxNzYpIi8+CiAgPHVzZSBocmVmPSIjcm9zZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU4IDIxNCkgc2NhbGUoMS4wNSkiLz4KICA8dXNlIGhyZWY9IiNyb3NlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjggMjE4KSBzY2FsZSgxLjA1KSIvPgoKICA8IS0tIGhvcnNlIGhlYWQgcGVla2luZyBvdmVyIHRoZSByaW5nLCBmYWNpbmcgcmlnaHQgLS0+CiAgPGc+CiAgICA8cGF0aCBkPSJNMTE4IDYwIEMgMTAwIDc4IDg4IDExMCA5MiAxNTAgQyA5NiAxNzAgMTEyIDE3NiAxMzAgMTY4IEMgMTUwIDE2MCAxNjggMTUyIDE4NiAxNTAgQyAyMDAgMTQ4IDIxMCAxNDAgMjA2IDEyOCBDIDIwMiAxMTYgMTkwIDExMiAxODAgMTA4IEMgMTcwIDk4IDE2NCA4MiAxNjAgNjYgQyAxNTYgNTQgMTQ2IDQ2IDEzNiA0NiBDIDEyOCA0NiAxMjIgNTIgMTE4IDYwIFoiIGZpbGw9IiNiNDY1M2YiLz4KICAgIDxwYXRoIGQ9Ik0xMTggNjAgQyAxMDAgNzggODggMTEwIDkyIDE1MCBDIDk2IDE3MCAxMTIgMTc2IDEzMCAxNjggQyAxMTggMTUwIDExMiAxMjAgMTE2IDk2IEMgMTE4IDgyIDEyNCA3MCAxMzIgNjAgWiIgZmlsbD0iIzhmNGEyYSIvPgogICAgPGcgc3Ryb2tlPSIjN2EzZDIyIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjc1Ij4KICAgICAgPHBhdGggZD0iTTEwMCAxMDAgQyAxMDggMTA0IDExNCAxMTAgMTE2IDExOCIvPgogICAgICA8cGF0aCBkPSJNOTYgMTIyIEMgMTA0IDEyNiAxMTAgMTMyIDExMiAxNDAiLz4KICAgICAgPHBhdGggZD0iTTk4IDE0NCBDIDEwNiAxNDggMTEyIDE1NCAxMTQgMTYwIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMDYgODAgQyAxMTQgODQgMTE4IDkwIDEyMCA5OCIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTEzMiA1MCBMIDEyOCAyNiBMIDE0NiA0NCBaIiBmaWxsPSIjYTg1YTM3Ii8+CiAgICA8cGF0aCBkPSJNMTUwIDUyIEwgMTU4IDMwIEwgMTYyIDU2IFoiIGZpbGw9IiNiNDY1M2YiLz4KICAgIDxwYXRoIGQ9Ik0xNDggNjYgQyAxNTYgODAgMTY2IDk2IDE3OCAxMDggQyAxNzAgMTA0IDE2MiAxMDAgMTU2IDk2IEMgMTUwIDg2IDE0NiA3NiAxNDggNjYgWiIgZmlsbD0iI2Y0ZTZkOCIvPgogICAgPGVsbGlwc2UgY3g9IjE2MCIgY3k9IjgwIiByeD0iNSIgcnk9IjQiIGZpbGw9IiMyYjFhMTIiLz4KICAgIDxwYXRoIGQ9Ik0xODAgMTA4IEMgMTkyIDExMCAyMDQgMTE2IDIwNiAxMjggQyAyMDggMTQwIDE5OCAxNDggMTg2IDE1MCBDIDE4MiAxNDAgMTgwIDEyNCAxODAgMTA4IFoiIGZpbGw9IiM2ZTNhMjIiLz4KICAgIDxlbGxpcHNlIGN4PSIxOTYiIGN5PSIxMjgiIHJ4PSI0IiByeT0iMyIgZmlsbD0iIzJiMWExMiIvPgogIDwvZz4KCjwvc3ZnPgo="><b>EDUCO ACCOUNTING</b></span></div>
+   <div><span>LINE ID</span><span class="num"><b>0939694599</b></span></div>
+   <div><span>โทร</span><span class="num"><b>0939694599</b></span></div>
+   <div><a href="https://line.me/ti/p/~0939694599" target="_blank" rel="noopener">เพิ่มเพื่อนทาง LINE</a><button class="btn" id="copyNo" type="button">คัดลอกเบอร์</button></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line);font-size:14px;color:var(--mut)">
+ <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+  <span>EDUCO ACCOUNTING · LINE / โทร <span class="num">0939694599</span><br>เครื่องมือช่วยวางแผน ไม่ใช่คำปรึกษาทางภาษี อัตราภาษีปีภาษี 2569 ควรตรวจสอบกับผู้ทำบัญชีอีกครั้ง</span>
+  <button class="btn" id="reset" type="button">กลับไปใช้ตัวเลขตัวอย่าง</button>
+ </div>
+ <div class="wrap sold-only" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">© 2569 EDUCO ACCOUNTING สงวนลิขสิทธิ์ ฉบับนี้สำหรับผู้ซื้อ<br>ได้ลิงก์ต่อมาจากเพื่อน? ซื้อฉบับของคุณเองได้ที่ <a href="https://line.me/ti/p/~0939694599" target="_blank" rel="noopener" style="color:inherit;font-weight:600">LINE <span class="num">0939694599</span></a> ได้คู่มือการใช้งานละเอียด และถามได้ 30 วัน</div>
+</footer>
+<div id="copyArea" hidden style="position:fixed;inset:auto 12px 12px 12px;max-width:640px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:9"><b>คัดลอกข้อความนี้ไปวางใน LINE</b><textarea class="copybox" id="copyText" readonly></textarea><button class="btn" type="button" id="copyClose">ปิด</button></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const PRO = false;
+const TRIAL = false;
+const KEY = 'educo-bep-v3';
+const BL = () => [['', 0], ['', 0], ['', 0]];
+const PVC = (a, b, c, d, e) => [['ต้นทุนสินค้า', a], ['ค่ากล่องและบรรจุภัณฑ์', b], ['ค่าขนส่งเฉลี่ยต่อชิ้น', c], ['ค่าโฆษณาเฉลี่ยต่อชิ้น', d], ['ค่าธรรมเนียม COD', e]].concat(BL());
+const PROD = (code, name, price, qty, vc, fee = '', disc = '') => ({code, name, price, qty, vc, fee, disc, retPct: 0, retLoss: 0});
+const DEF = {
+ vatReg:true, priceIncl:true, vatRate:7, commCust:true,
+ taxType:'corp', taxRate:20, otherDed:0,
+ price:321, qty:1000, target:50000, disc:0, retPct:0, retLoss:0,
+ fees:[['ค่านายหน้าแพลตฟอร์ม', 15], ['ค่าธรรมเนียมชำระเงิน', 0], ['ค่าคอมมิชชั่น Affiliate', 0], ['ค่าโปรแกรมส่งฟรี', 0]],
+ vc:[['ต้นทุนสินค้า (COGS)', 95], ['ค่ากล่องและบรรจุภัณฑ์', 15], ['ค่าขนส่งเฉลี่ยต่อชิ้น', 35], ['ค่าโฆษณาเฉลี่ยต่อชิ้น', 15], ['ค่าธรรมเนียม COD', 3]].concat(BL()),
+ fc:[['เงินเดือนและค่าแรง', 45000], ['ค่าเช่าครัวและสถานที่', 15000], ['ค่าน้ำ ไฟ เน็ต', 6000], ['ค่าทำบัญชี', 3000], ['ค่าบริหารอื่น ๆ', 6000]].concat(BL()),
+ mode:'profit', markup:20, fshare:100, comp:'', tgtType:'baht', tgtPct:10,
+ prods:[PROD('A01', 'คุกกี้เนยสด (กล่อง 12 ชิ้น)', 321, 600, PVC(95, 15, 35, 15, 3)), PROD('A02', 'กราโนล่าโฮมเมด 500 กรัม', 259, 400, PVC(85, 12, 35, 12, 3)), PROD('A03', 'บราวนี่ (กล่อง 6 ชิ้น)', 189, 500, PVC(55, 10, 30, 8, 3), 12), PROD('A04', 'ชุดของขวัญปีใหม่', 890, 80, PVC(310, 45, 45, 25, 3)), PROD('A05', 'ขนมปังกรอบเนยน้ำตาล', 99, 800, PVC(28, 6, 20, 5, 3))],
+ sampleProds:true
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+let S = clone(DEF);
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.vc && v.fc && v.fees && v.prods) S = Object.assign(clone(DEF), v); } catch (e) {}
+if (+S.owner > 0) S.fc.unshift(['เงินเดือนเจ้าของ', +S.owner]);
+delete S.owner;
+{ const REN = {'เงินเดือนพนักงาน': 'เงินเดือนและค่าแรง', 'เงินเดือนและค่าแรง (รวมเจ้าของ)': 'เงินเดือนและค่าแรง', 'ค่าจ้างไลฟ์ / Influencer (เหมาจ่าย)': 'ค่าจ้างไลฟ์ (เหมาจ่าย)', 'ค่าเช่าโกดัง / สำนักงาน': 'ค่าเช่าสถานที่', 'ค่าน้ำ ไฟ อินเทอร์เน็ต': 'ค่าน้ำ ไฟ เน็ต', 'ค่าระบบ ประกันภัย': 'ค่าระบบและประกัน', 'ค่าโปรแกรมส่งฟรี / Coins cashback': 'ค่าโปรแกรมส่งฟรี', 'บรรจุภัณฑ์ กล่อง ถุง สติ๊กเกอร์': 'ค่ากล่องและบรรจุภัณฑ์', 'บรรจุภัณฑ์ กล่อง ถุง': 'ค่ากล่องและบรรจุภัณฑ์', 'ค่าธรรมเนียม COD / ชำระเงินแบบคงที่': 'ค่าธรรมเนียม COD'};
+  const fix = l => Array.isArray(l) && l.forEach(x => { if (x && REN[x[0]]) x[0] = REN[x[0]]; });
+  fix(S.fc); fix(S.vc); fix(S.fees); (S.prods || []).forEach(p => fix(p.vc)); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const N = v => { const x = parseFloat(String(v ?? '').replace(/,/g, '')); return isFinite(x) ? x : 0; };
+const MV = x => x === '' || x == null ? '' : N(x).toLocaleString('en-US', {maximumFractionDigits: 2});
+const fm = (x, d = 0) => isFinite(x) ? (Math.abs(x) < .5 * 10 ** -d ? 0 : x).toLocaleString('th-TH', {minimumFractionDigits:d, maximumFractionDigits:d}) : '-';
+const B = (x, d = 0) => x == null || !isFinite(x) ? '-' : fm(x, d) + ' บาท';
+const P1 = x => x == null || !isFinite(x) ? '-' : fm(x * 100, 1) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const sum = l => l.reduce((a, r) => a + N(r[1]), 0);
+const lines = rows => rows.map(r => r.length === 1 ? `<span class="full">${r[0]}</span>` : `<span>${r[0]}</span><span class="${r[2] || ''}">${r[1]}</span>`).join('');
+
+/* ---------- tax ---------- */
+const PIT = [[150000, 0], [300000, .05], [500000, .10], [750000, .15], [1000000, .20], [2000000, .25], [5000000, .30], [Infinity, .35]];
+function prog(x) { let t = 0, lo = 0; for (const [hi, r] of PIT) { if (x > lo) t += (Math.min(x, hi) - lo) * r; lo = hi; } return t; }
+function taxYear(ebtY, grossY) {
+ const p = Math.max(0, ebtY);
+ if (S.taxType === 'custom') return p * S.taxRate / 100;
+ if (S.taxType === 'corp') return p * .2;
+ if (S.taxType === 'sme') return Math.max(0, Math.min(p, 3e6) - 3e5) * .15 + Math.max(0, p - 3e6) * .2;
+ const taxable = Math.max(0, Math.min(ebtY, grossY * .4) - 60000 - N(S.otherDed));
+ let t = prog(taxable);
+ if (grossY > 1e6) { const m = grossY * .005; if (m > 5000) t = Math.max(t, m); }
+ return t;
+}
+const monthTax = (ebt, sales) => taxYear(ebt * 12, sales * 12) / 12;
+
+/* ---------- single-product model ----------
+   price: as typed (S.priceIncl decides if it includes VAT); opt.net = price given before VAT; opt.share = fixed cost share */
+function M(price, qty, opt = {}) {
+ const v = S.vatRate / 100, mult = S.vatReg && S.commCust ? 1 + v : 1, show = S.vatReg && S.priceIncl ? 1 + v : 1;
+ const P = sum(S.fees) / 100, d = S.disc / 100, r = Math.min(S.retPct, 95) / 100, share = opt.share == null ? 1 : opt.share;
+ const net = opt.net ? price : S.vatReg ? (S.priceIncl ? price / (1 + v) : price) : price;
+ const cust = S.vatReg ? net * (1 + v) : net;
+ const ne = net * (1 - d);
+ const retU = r > 0 ? r / (1 - r) * S.retLoss : 0;
+ const vcx = sum(S.vc) + retU;
+ const feeK = S.vatReg ? mult / (1 + v) : mult;
+ const feeU = ne * feeK * P;
+ const VC = vcx + feeU, CM = ne - VC;
+ const F = sum(S.fc) * share;
+ const cogsU = N(S.vc[0] ? S.vc[0][1] : 0);
+ const pl = q => { const sales = q * ne, cogs = q * cogsU, oth = q * VC - cogs, cmT = sales - cogs - oth, ebt = cmT - F, t = monthTax(ebt, sales); return {q, sales, cogs, gp: sales - cogs, oth, cmT, F, ebt, t, np: ebt - t}; };
+ return {v, mult, show, P, d, r, net, cust, ne, retU, vcx, feeU, VC, CM, F, cogsU, pl, P0: pl(qty), cmr: ne ? CM / ne : 0, den: 1 - P * feeK, feeK};
+}
+function solveQ(m) { if (m.CM <= 0) return null; const gap = q => { const x = m.pl(q); return x.np - tgtNP(x.sales); }; let lo = 0, hi = 1; while (gap(hi) < 0) { hi *= 2; if (hi > 1e9) return null; } for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (gap(mid) >= 0) hi = mid; else lo = mid; } let q = Math.ceil(lo - 1e-9); if (gap(q) < -.005) q++; return q; }
+function solve0(m) { if (m.CM <= 0) return null; const g = q => m.pl(q).np; let lo = 0, hi = 1; while (g(hi) < 0) { hi *= 2; if (hi > 1e9) return null; } for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (g(mid) >= 0) hi = mid; else lo = mid; } let q = Math.ceil(lo - 1e-9); if (g(q) < -.005) q++; return q; }
+const isPerson = () => S.taxType === 'person';
+function evenNet2(q, share = 1) { if (!isPerson()) return evenNet(q, share); if (q <= 0) return null; return bisect(p => M(p, q, {net: 1, share}).P0.np, 0, 1e7); }
+function bisect(f, lo, hi) { if (f(hi) < 0) return null; for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (f(mid) >= 0) hi = mid; else lo = mid; } return hi; }
+function evenNet(q, share = 1) { const m = M(1, 1, {net: 1, share}); if (q <= 0 || m.den <= 0) return null; return (m.F / q + m.vcx) / m.den / (1 - m.d); }
+function calc() {
+ const m = M(S.price, S.qty), ok = m.CM > 0;
+ const bep = ok ? (isPerson() ? solve0(m) : Math.ceil(m.F / m.CM - 1e-9)) : null, tgt = solveQ(m);
+ const en = evenNet2(S.qty), tn = bisect(p => M(p, S.qty, {net: 1}).P0.np - S.target, 0, 1e7);
+ const shown = x => x == null ? null : x * m.show;
+ return Object.assign(m, {ok, bep, tgt, minBE: shown(en), minT: shown(tn), mos: bep != null && S.qty ? (S.qty - bep) / S.qty : null, PB: m.pl(bep || 0), PT: m.pl(tgt || 0)});
+}
+
+/* ---------- inputs ---------- */
+const R = (id, label, val, unit, small = '', step = 'any', ph = '', lid = '') => `<div class="row"><label for="${id}"${lid ? ` id="${lid}"` : ''}>${label}${small ? `<small>${small}</small>` : ''}</label><div class="unit">${unit === 'บาท' ? `<input type="text" inputmode="decimal" class="money" id="${id}" data-s="${id}" value="${MV(val)}" placeholder="${ph}">` : `<input type="number" inputmode="decimal" id="${id}" data-s="${id}" value="${val}" step="${step}" placeholder="${ph}">`}<em>${unit}</em></div></div>`;
+const LIST = (k, unit, ph) => S[k].map((x, i) => `<div class="li"><input type="text" aria-label="ชื่อรายการ" data-k="${k}" data-i="${i}" data-c="0" value="${esc(x[0])}" placeholder="${ph}"><div class="unit">${unit === 'บาท' ? `<input type="text" inputmode="decimal" class="money" aria-label="จำนวน" data-k="${k}" data-i="${i}" data-c="1" value="${MV(x[1])}">` : `<input type="number" inputmode="decimal" aria-label="จำนวน" data-k="${k}" data-i="${i}" data-c="1" value="${x[1]}">`}<em>${unit}</em></div>${x[2] ? `<button class="x" type="button" aria-label="ลบรายการ" data-del="${k}" data-i="${i}">×</button>` : ''}</div>`).join('');
+const RAD = (grp, val, cur, id, label, v, unit, small, key) => `<div class="row rad${cur === val ? '' : ' off'}"><label><input type="radio" name="${grp}" value="${val}"${cur === val ? ' checked' : ''}><span>${label}${small ? `<small>${small}</small>` : ''}</span></label>${id ? `<div class="unit"><input type="${unit === 'บาท' ? 'text' : 'number'}" inputmode="decimal"${unit === 'บาท' ? ' class="money"' : ''} id="${id}" data-s="${key}" value="${unit === 'บาท' ? MV(v) : v}" aria-label="${label}"${cur === val ? '' : ' disabled'}><em>${unit}</em></div>` : '<span></span>'}</div>`;
+const tgtNP = sales => S.tgtType === 'pct' ? N(S.tgtPct) / 100 * sales : N(S.target);
+const SEL = (id, label, opts, cur, small = '') => `<div class="row"><label for="${id}">${label}${small ? `<small>${small}</small>` : ''}</label><div class="unit"><select id="${id}" data-sel="${id}">${opts.map(o => `<option value="${o[0]}"${String(cur) === String(o[0]) ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div></div>`;
+const vatHint = () => S.vatReg ? 'ร้านจด VAT: กรอกต้นทุนแบบไม่รวม VAT ถ้ามีใบกำกับภาษี ถ้าไม่มีใบกำกับให้กรอกยอดที่จ่ายจริง' : 'ร้านไม่จด VAT: กรอกยอดที่จ่ายจริงรวม VAT เพราะร้านขอคืนภาษีซื้อไม่ได้';
+const WHY = `<details class="why"><summary>ทำไมต้องกรอกแบบนี้</summary><div>กรอกเฉพาะเงินที่ร้านเสียไปจริงและขอคืนไม่ได้ ตัวอย่างซื้อของ 107 บาท (ราคา 100 + VAT 7)<table><tr><th>ร้าน</th><th>กรอก</th></tr><tr><td>จด VAT และได้ใบกำกับภาษี ขอคืน VAT 7 บาทได้</td><td class="num">100 บาท</td></tr><tr><td>จด VAT แต่ไม่ได้ใบกำกับภาษี ขอคืนไม่ได้</td><td class="num">107 บาท</td></tr><tr><td>ไม่จด VAT ขอคืนไม่ได้</td><td class="num">107 บาท</td></tr></table></div></details>`;
+const RETWHY = `<details class="why"><summary>คิดอย่างไร</summary><div>ถ้าตีกลับ 10% แปลว่าส่งของ 100 ชิ้น ขายสำเร็จ 90 ชิ้น ความเสียหายของ 10 ชิ้นจึงเฉลี่ยไปที่ 90 ชิ้นที่ขายได้ ต้นทุนต่อชิ้นที่ขายได้ = % ตีกลับ ÷ (1 − % ตีกลับ) × ความเสียหายต่อชิ้น</div></details>`;
+function inputs() {
+ const old = $('shopCards'); if (old) old.remove();
+ const tt = S.taxType;
+ $('inputs').innerHTML = `
+ <div class="card" id="prodCard"><h3>สินค้าและยอดขาย (ต่อเดือน)</h3>
+  ${R('price', 'ราคาขายต่อหน่วย (ราคาป้าย)', S.price, 'บาท', S.vatReg ? (S.priceIncl ? 'ราคานี้รวม VAT แล้ว' : 'ราคานี้ยังไม่รวม VAT') : 'ร้านไม่จด VAT', 'any', '', 'priceLbl')}
+  <input type="range" id="priceR" aria-label="ปรับราคาขาย" min="0" max="${Math.max(1000, Math.ceil(S.price * 2 / 50) * 50)}" step="1" value="${S.price}">
+  ${R('qty', 'ยอดขายตามประมาณการ (Budgeted Sales)', S.qty, 'ชิ้น', 'จำนวนที่คาดว่าจะขายได้ต่อเดือน', '1')}
+  <input type="range" id="qtyR" aria-label="ปรับยอดขายตามประมาณการ" min="0" max="${Math.max(2000, Math.ceil(S.qty * 2 / 100) * 100)}" step="1" value="${S.qty}">
+ </div>
+ <div class="card" id="vcCard"><h3>ต้นทุนผันแปรต่อหน่วย (Variable Cost)</h3>
+  <p class="hint vat">${vatHint()}</p>${WHY}
+  ${LIST('vc', 'บาท', 'อื่นๆ (กรอกเอง)')}
+  <p><button class="btn" type="button" data-add="vc">+ เพิ่มรายการ</button></p>
+  <h3 style="font-size:16px;margin-top:10px">สินค้าตีกลับหรือเสียหาย</h3>
+  ${R('retPct', 'ตีกลับกี่ % ของออเดอร์', S.retPct, '%', 'ร้านเก็บเงินปลายทางมักเจอ 3 ถึง 10%')}
+  ${R('retLoss', 'เสียหายต่อชิ้นที่ตีกลับ', S.retLoss, 'บาท', 'ค่าส่งไปกลับ บวกค่าสินค้าถ้าขายต่อไม่ได้')}
+  ${RETWHY}
+  <div class="auto"><span>ความเสียหายเฉลี่ยต่อชิ้นที่ขายได้</span><span class="num" id="retU"></span></div>
+  <div class="tot"><span>รวมต่อหน่วย (ไม่รวมค่าธรรมเนียม %)</span><span class="num" id="vcT"></span></div>
+ </div>
+ <div id="shopCards"><h3 class="shoph">ข้อมูลกิจการ</h3>
+ <div class="card c-goal"><h3>เป้าหมายและส่วนลด</h3>
+  ${RAD('tgtType', 'baht', S.tgtType, 'target', 'กำไรที่ต้องการ (บาท)', S.target, 'บาท', 'ต่อเดือน หลังหักภาษีเงินได้', 'target')}
+  ${RAD('tgtType', 'pct', S.tgtType, 'tgtPct', 'กำไรที่ต้องการ (%)', S.tgtPct, '%', 'ของราคาขาย หลังหักภาษีเงินได้', 'tgtPct')}
+  ${R('disc', 'ส่วนลดและโค้ดลดราคาเฉลี่ย', S.disc, '%', 'ลดเฉลี่ยกี่ % จากราคาป้าย ถ้าไม่ลดใส่ 0')}
+ </div>
+ <div class="card c-fee"><h3>ค่าธรรมเนียมที่คิดเป็น % ของราคา</h3><p class="hint">ค่าที่แพลตฟอร์มหักตามราคาขาย ขึ้นลงตามราคา เช่น TikTok Shopee Lazada ถ้าขายเองใส่ 0 ทุกช่อง</p>
+  ${LIST('fees', '%', 'อื่นๆ (กรอกเอง)')}
+  <div class="tot"><span>รวม</span><span class="num" id="feeT"></span></div>
+  <p><button class="btn" type="button" data-add="fees">+ เพิ่มรายการ</button></p>
+ </div>
+ <div class="card c-fc"><h3>ต้นทุนคงที่ต่อเดือน (Fixed Cost)</h3><p class="hint">จ่ายเท่าเดิมไม่ว่าจะขายได้กี่ชิ้น เช่นค่าเช่า เงินเดือน ค่าทำบัญชี ค่าเสื่อมราคาอุปกรณ์ ดอกเบี้ยเงินกู้</p>
+  <p class="hint vat">${vatHint()}</p>
+  ${LIST('fc', 'บาท', 'อื่นๆ (กรอกเอง)')}
+  <div class="tot"><span>รวมต่อเดือน</span><span class="num" id="fcT"></span></div>
+  <p><button class="btn" type="button" data-add="fc">+ เพิ่มรายการ</button></p>
+ </div>
+ <div class="card c-tax"><h3>ภาษี</h3>
+  ${SEL('vatReg', 'ภาษีมูลค่าเพิ่ม', [['1', 'จด VAT'], ['0', 'ไม่จด VAT']], S.vatReg ? 1 : 0)}
+  ${S.vatReg ? SEL('priceIncl', 'ราคาขายที่กรอก', [['0', 'ไม่รวม VAT'], ['1', 'รวม VAT แล้ว']], S.priceIncl ? 1 : 0) + R('vatRate', 'อัตรา VAT', S.vatRate, '%') + SEL('commCust', 'ค่าธรรมเนียม % คิดจาก', [['1', 'ราคาที่ลูกค้าจ่าย'], ['0', 'ราคาไม่รวม VAT']], S.commCust ? 1 : 0, 'ตรวจเงื่อนไขของแพลตฟอร์ม') + '<p class="hint">อัตราที่กรอกรวม VAT แล้ว ร้านจด VAT ขอคืน VAT ในค่าธรรมเนียมได้ ระบบตัดออกให้</p>' : ''}
+  ${SEL('taxType', 'ประเภทผู้เสียภาษีเงินได้', [['person', 'บุคคลธรรมดา'], ['sme', 'นิติบุคคล SME'], ['corp', 'นิติบุคคลทั่วไป'], ['custom', 'กำหนดอัตราเอง']], tt)}
+  ${tt === 'custom' ? R('taxRate', 'อัตราภาษีที่ใช้คำนวณ', S.taxRate, '%') : ''}
+  ${tt === 'person' ? R('otherDed', 'ค่าลดหย่อนอื่นต่อปี', S.otherDed, 'บาท', 'นอกจากส่วนตัว 60,000 เช่น ประกันสังคม ประกันชีวิต บุตร') : ''}
+  <div class="taxnote" id="taxNote"></div>
+  <details class="why"><summary>กดดูอัตราภาษีที่ใช้คิด</summary><div>${tt === 'person' ? 'บุคคลธรรมดา (ขายของ เงินได้ 40(8)) ระบบเลือกให้ระหว่างหักค่าใช้จ่ายตามจริงกับหักเหมา 60% ของยอดขาย แบบไหนเสียภาษีน้อยกว่า แล้วหักลดหย่อนส่วนตัว 60,000 บาท คิดภาษีขั้นบันได 0% ถึง 150,000 · 5% ถึง 300,000 · 10% ถึง 500,000 · 15% ถึง 750,000 · 20% ถึง 1 ล้าน · 25% ถึง 2 ล้าน · 30% ถึง 5 ล้าน · 35% ส่วนที่เกิน ถ้ายอดขายทั้งปีเกิน 1 ล้านบาท ต้องเทียบกับ 0.5% ของยอดขาย แล้วเสียแบบที่มากกว่า (ยกเว้นถ้า 0.5% ไม่เกิน 5,000 บาท)' : tt === 'sme' ? 'นิติบุคคล SME ที่ทุนชำระแล้วไม่เกิน 5 ล้านบาท และยอดขายทั้งปีไม่เกิน 30 ล้านบาท กำไรสุทธิ 300,000 บาทแรกยกเว้น ส่วนที่เกินถึง 3 ล้านบาทเสีย 15% ส่วนที่เกิน 3 ล้านบาทเสีย 20%' : tt === 'corp' ? 'นิติบุคคลทั่วไปเสีย 20% ของกำไรสุทธิ' : 'ใช้อัตราเดียวกับกำไรก่อนภาษี เหมาะกับผู้ที่รู้อัตราภาษีเฉลี่ยของกิจการอยู่แล้ว'} ภาษีคิดจากกำไรทั้งปี (กำไรต่อเดือน × 12) แล้วหารกลับเป็นรายเดือน ขาดทุนไม่คิดภาษีเงินได้ เป็นการประมาณเพื่อวางแผน ควรตรวจกับผู้ทำบัญชี</div></details>
+ </div>
+ </div>`;
+}
+let TAB = 'single';
+function placeCards() {
+ const pc = $('prodCard'), vc = $('vcCard'), sc = $('shopCards'); if (!pc) return;
+ if (TAB === 'price') { $('pinputs').append(pc, vc, sc); $('priceLbl').firstChild.textContent = 'ราคาที่ขายอยู่ตอนนี้ (ถ้ามี)'; }
+ else { $('inputs').append(pc, vc); (TAB === 'multi' ? $('mshop') : $('inputs')).append(sc); $('priceLbl').firstChild.textContent = 'ราคาขายต่อหน่วย (ราคาป้าย)'; }
+}
+
+/* ---------- chart ---------- */
+function chart(c) {
+ const s = $('chart'), fr = $('fig').getBoundingClientRect(), W = Math.round(fr.width), H = Math.round(fr.height); if (!W || !H) return;
+ s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+ const m = {l: W < 520 ? 64 : 84, r: 18, t: 22, b: 40}, w = W - m.l - m.r, h = H - m.t - m.b;
+ const X = Math.max(c.bep ? c.bep * 1.6 : 0, S.qty * 1.25, 10);
+ const rev = q => q * c.ne, cost = q => c.F + q * c.VC;
+ const Y = Math.max(rev(X), cost(X), 1) * 1.06;
+ const px = q => m.l + q / X * w, py = y => m.t + h - y / Y * h;
+ const nice = (mx, n) => { const r = mx / n, p = Math.pow(10, Math.floor(Math.log10(r))), k = [1, 2, 2.5, 5, 10].find(k => k * p >= r); return k * p; };
+ const sx = nice(X, W < 520 ? 4 : 6), sy = nice(Y, 5);
+ const short = y => y >= 1e6 ? fm(y / 1e6, y % 1e6 ? 1 : 0) + ' ล.' : y >= 1e3 ? fm(y / 1e3) + ' พัน' : fm(y);
+ let g = '';
+ for (let y = 0; y <= Y; y += sy) g += `<line x1="${m.l}" x2="${m.l + w}" y1="${py(y)}" y2="${py(y)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${py(y) + 4}" text-anchor="end">${short(y)}</text>`;
+ for (let q = 0; q <= X; q += sx) g += `<text x="${px(q)}" y="${m.t + h + 22}" text-anchor="middle">${fm(q)}</text>`;
+ g += `<text x="${m.l + w}" y="${m.t + h + 38}" text-anchor="end">จำนวนขาย (ชิ้น/เดือน)</text>`;
+ const be = c.CM > 0 ? Math.min(c.F / c.CM, X) : X;
+ g += `<polygon points="${px(0)},${py(0)} ${px(0)},${py(cost(0))} ${px(be)},${py(cost(be))} ${px(be)},${py(rev(be))}" fill="var(--orgt)"/>`;
+ if (c.CM > 0 && be < X) g += `<polygon points="${px(be)},${py(rev(be))} ${px(X)},${py(cost(X))} ${px(X)},${py(rev(X))}" fill="var(--skyt)"/>`;
+ g += `<line x1="${px(0)}" y1="${py(cost(0))}" x2="${px(X)}" y2="${py(cost(X))}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ g += `<line x1="${px(0)}" y1="${py(0)}" x2="${px(X)}" y2="${py(rev(X))}" stroke="var(--good)" stroke-width="3"/>`;
+ g += `<line x1="${px(0)}" y1="${py(c.F)}" x2="${px(X)}" y2="${py(c.F)}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${m.l + w - 6}" y="${py(c.F) + 18}" text-anchor="end">ต้นทุนคงที่ ${short(c.F)}</text>`;
+ const qx = px(Math.min(S.qty, X)), rt = qx > m.l + w * .75;
+ g += `<line x1="${qx}" x2="${qx}" y1="${m.t}" y2="${m.t + h}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${qx + (rt ? -6 : 6)}" y="${m.t + 14}" text-anchor="${rt ? 'end' : 'start'}">ประมาณการ ${fm(S.qty)} ชิ้น</text>`;
+ if (c.ok && c.F / c.CM <= X) {
+  const bq = isPerson() && c.bep ? Math.min(c.bep, X) : c.F / c.CM, bx = px(bq), by = py(rev(bq)), left = bx > m.l + w * .6;
+  g += `<circle cx="${bx}" cy="${by}" r="8" fill="var(--org)" stroke="var(--bg)" stroke-width="3"/><text x="${bx + (left ? -14 : 14)}" y="${by + (by < m.t + 40 ? 22 : -14)}" text-anchor="${left ? 'end' : 'start'}" style="fill:var(--ink);font-weight:600">คุ้มทุน ${fm(c.bep)} ชิ้น</text>`;
+ }
+ if (be > X * .15) g += `<text x="${px(be * .45)}" y="${py((cost(be * .45) + rev(be * .45)) / 2) + 5}" text-anchor="middle" style="fill:var(--bad)">ขาดทุน</text>`;
+ if (c.ok && be < X * .8) g += `<text x="${px(X) - 8}" y="${py((rev(X) + cost(X)) / 2) + 4}" text-anchor="end" style="fill:var(--good);font-weight:600">กำไร</text>`;
+ s.innerHTML = g;
+ s.querySelectorAll('[fill^="var("],[stroke^="var("]').forEach(el => { for (const k of ['fill', 'stroke']) { const v = el.getAttribute(k); if (v && v.startsWith('var(')) { el.style.setProperty(k, v); el.removeAttribute(k); } } });
+}
+
+/* ---------- render: single ---------- */
+let C = null;
+const HEAD = {single: '', multi: ''};
+function setHead() { $('headline').textContent = TAB === 'multi' ? HEAD.multi : HEAD.single; $('headline').hidden = TAB === 'price'; $('kpis').hidden = TAB !== 'single'; $('mkpis').hidden = TAB !== 'multi'; }
+const form = () => S.vatReg ? (S.priceIncl ? 'รวม VAT' : 'ไม่รวม VAT') : 'ร้านไม่จด VAT';
+function render() {
+ C = calc();
+ const c = C;
+ HEAD.single = c.ok ? `ต้องขายอย่างน้อย ${fm(c.bep)} ชิ้นต่อเดือนถึงจะไม่ขาดทุน` : 'ราคานี้ขายแล้วขาดทุนทุกชิ้น ต้องขึ้นราคาหรือลดต้นทุนผันแปร';
+ const k = [
+  ['ปริมาณขาย ณ จุดคุ้มทุน<em class="en">(Break-even Point in Units)</em>', c.ok ? fm(c.bep) + ' ชิ้น' : 'ขาดทุนทุกชิ้น', c.ok ? 'รายได้จากการขาย ' + B(c.bep * c.ne) : '', 'hot'],
+  ['ปริมาณขาย ณ กำไรที่ต้องการ<em class="en">(Units to Achieve Target Profit)</em>', c.tgt != null ? fm(c.tgt) + ' ชิ้น' : '-', c.tgt == null && c.ok ? 'ขายเท่าไหร่ก็ไม่ถึงกำไรที่ต้องการ' : S.tgtType === 'pct' ? `กำไรสุทธิ ${fm(N(S.tgtPct), 1)}% ของราคาขาย` : 'กำไรสุทธิ ' + B(S.target), ''],
+  ['กำไรส่วนเกินต่อหน่วย<em class="en">(Contribution Margin)</em>', B(c.CM, 2), 'อัตรากำไรส่วนเกิน ' + P1(c.cmr), c.CM < 0 ? 'neg' : ''],
+  ['กำไรสุทธิ<em class="en">(Net Profit)</em>', B(c.P0.np), `ตามยอดขายประมาณการ ${fm(S.qty)} ชิ้น` + (c.mos != null ? '<br>ส่วนเกินที่ปลอดภัย ' + P1(c.mos) : ''), c.P0.np < 0 ? 'neg' : '']
+ ];
+ $('kpis').innerHTML = k.map(x => `<div class="kpi${x[3] === 'hot' ? ' hot' : ''}"><span>${x[0]}</span><strong class="num${x[3] === 'neg' ? ' neg' : ''}">${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+ $('feeT').textContent = fm(c.P * 100, 2) + '%';
+ $('retU').textContent = B(c.retU, 2);
+ $('vcT').textContent = B(c.vcx, 2);
+ $('fcT').textContent = B(c.F);
+ const ty = c.P0.t * 12, ey = c.P0.ebt * 12;
+ $('taxNote').innerHTML = `ภาษีเงินได้ทั้งปีประมาณ <b class="num">${B(ty)}</b> ที่ยอดขายตามประมาณการ${ey > 0 && ty > 0 ? ` คิดเป็น ${fm(ty / ey * 100, 1)}% ของกำไรก่อนภาษี` : ''}${ty <= 0 ? (ey <= 0 ? '<br>ไม่ต้องเสีย เพราะที่ยอดนี้ร้านยังขาดทุน' : '<br>ไม่ต้องเสีย เพราะกำไรยังไม่ถึงเกณฑ์ที่ต้องเสียภาษี') : ''}${S.taxType === 'person' && ey <= 0 && ty > 0 ? '<br>ขาดทุนแต่ยังเสียภาษี เพราะยอดขายทั้งปีเกิน 1 ล้านบาท ต้องเทียบกับภาษีขั้นต่ำ 0.5% ของยอดขาย' : ''}${S.taxType === 'sme' && c.P0.sales * 12 > 3e7 ? '<br><span class="neg">ยอดขายทั้งปีเกิน 30 ล้านบาท ไม่เข้าเงื่อนไข SME แล้ว</span>' : ''}`;
+ const L = [
+  ['รายได้ต่อชิ้น (หลังส่วนลด ไม่รวม VAT)', B(c.ne, 2)],
+  ['ต้นทุนผันแปรและค่าธรรมเนียมต่อชิ้น', B(c.VC, 2)],
+  ['กำไรส่วนเกินต่อหน่วย (Contribution Margin)', B(c.CM, 2) + ` (${P1(c.cmr)})`, c.CM < 0 ? 'neg' : ''],
+  ['ต้นทุนคงที่ต่อเดือน (Fixed Cost)', B(c.F)],
+  ['ปริมาณขาย ณ จุดคุ้มทุน (Break-even Point in Units)', c.ok ? fm(c.bep) + ' ชิ้น' : 'ขาดทุนทุกชิ้น'],
+  ['ส่วนเกินที่ปลอดภัย (Margin of Safety)', c.mos != null ? P1(c.mos) : '-', c.mos < 0 ? 'neg' : '']
+ ];
+ $('say').innerHTML = lines(L);
+ const cols = [['ณ จุดคุ้มทุน', c.PB, c.ok], ['ณ กำไรที่ต้องการ', c.PT, c.tgt != null], ['ตามยอดขายประมาณการ', c.P0, true]];
+ const rows = [['จำนวนขาย (ชิ้น)', 'q'], ['รายได้จากการขาย (หลังส่วนลด)', 'sales'], ['หัก ต้นทุนสินค้า (COGS)', 'cogs'], ['กำไรขั้นต้น (Gross Profit)', 'gp', 1], ['หัก ต้นทุนผันแปรอื่นและค่าธรรมเนียม', 'oth'], ['กำไรส่วนเกิน (Contribution Margin)', 'cmT', 1], ['หัก ต้นทุนคงที่ (Fixed Cost)', 'F'], ['กำไรก่อนภาษี (Earnings Before Tax)', 'ebt', 1], ['หัก ภาษีเงินได้ (เฉลี่ยต่อเดือน)', 't'], ['กำไรสุทธิ (Net Profit)', 'np', 1]];
+ $('pl').innerHTML = `<thead><tr><th>งบกำไรขาดทุนจำลอง (บาท/เดือน ไม่รวม VAT)</th>${cols.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r[2] ? ' class="sum"' : ''}><td>${r[0]}</td>${cols.map(x => { const v = x[1][r[1]]; return `<td class="num${x[2] && v < 0 ? ' neg' : ''}">${x[2] ? fm(v) : '-'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+ if (!$('p-single').hidden) chart(c);
+ renderPrice(); renderMulti(); save();
+}
+
+/* ---------- pricing ---------- */
+let PR = null;
+function priceModel(net, q) { return M(net, q, {net: 1, share: N(S.fshare) / 100}); }
+function fullCostAt(m, q) { return m.vcx + m.feeU + (q ? m.F / q : 0); }
+function markupAt(net, q) { const m = priceModel(net, q), fc = fullCostAt(m, q) * q, s = m.P0.sales; return {m, fc, pre: fc ? m.P0.ebt / fc : null, post: fc ? m.P0.np / fc : null, preS: s ? m.P0.ebt / s : null, postS: s ? m.P0.np / s : null}; }
+function netForMarkup(mk, q) { return bisect(p => { const x = markupAt(p, q); return x.post == null ? -1 : x.post - mk; }, 0, 1e7); }
+const up = net => { if (net == null) return null; const v = S.vatRate / 100; return S.vatReg ? Math.ceil(net * (1 + v) - 1e-7) / (1 + v) : Math.ceil(net - 1e-7); };
+const toShow = net => net == null ? null : S.vatReg ? net * (1 + S.vatRate / 100) : net;
+const enteredToNet = p => S.vatReg && S.priceIncl ? p / (1 + S.vatRate / 100) : p;
+function renderPrice() {
+ const q = S.qty, share = N(S.fshare) / 100;
+ $('fshare').value = S.fshare;
+ $('compSm').textContent = S.vatReg ? 'ราคาที่ลูกค้าจ่าย รวม VAT' : 'ราคาที่ลูกค้าจ่าย';
+ if ($('goalIn').dataset.m !== S.mode) {
+  $('goalIn').dataset.m = S.mode;
+  $('goalIn').innerHTML = RAD('pmode', 'profit', S.mode, 'target2', 'กำไรที่ต้องการ (บาท)', S.target, 'บาท', 'ต่อเดือน หลังหักภาษีเงินได้', 'target')
+   + RAD('pmode', 'pct', S.mode, 'tgtPct2', 'กำไรที่ต้องการ (%)', S.tgtPct, '%', 'ของราคาขาย หลังหักภาษีเงินได้', 'tgtPct')
+   + RAD('pmode', 'markup', S.mode, 'markup', 'กำไรที่ต้องการตามวิธีต้นทุนเต็ม (%)', S.markup, '%', 'ของต้นทุนเต็มต่อหน่วย หลังหักภาษีเงินได้', 'markup')
+   + (S.mode === 'markup' ? `<details class="why"><summary>ทำไมใส่กำไรหลังภาษี</summary><div>กำไรที่เข้ากระเป๋าจริงคือกำไรหลังหักภาษีเงินได้ ระบบจะแปลงเป็นกำไรก่อนภาษีให้เอง เช่นนิติบุคคลทั่วไปเสียภาษี 20% อยากได้กำไรหลังภาษี 20% ต้องบวกกำไรก่อนภาษี 20 ÷ (1 − 0.20) = 25% ถ้าบวกแค่ 20% เสียภาษีแล้วจะเหลือจริงแค่ 16%</div></details>` : '')
+   + RAD('pmode', 'even', S.mode, null, 'ไม่มีกำไรไม่มีขาดทุน', '', '', 'หาราคาขายขั้นต่ำ ณ ยอดขายตามประมาณการ', '');
+ }
+ const evenX = evenNet2(q, share), even = up(evenX);
+ const raw = S.mode === 'markup' ? netForMarkup(S.markup / 100, q) : S.mode === 'profit' ? bisect(p => priceModel(p, q).P0.np - N(S.target), 0, 1e7) : S.mode === 'pct' ? bisect(p => { const x = priceModel(p, q).P0; return x.np - N(S.tgtPct) / 100 * x.sales; }, 0, 1e7) : evenX;
+ const rec = up(raw);
+ PR = {q, even, raw, rec};
+ $('phead').textContent = raw != null ? 'ควรตั้งราคาขายเท่าไหร่' : 'ด้วยต้นทุนตอนนี้ ตั้งราคาเท่าไหร่ก็ไม่ถึงเป้า';
+ $('recLbl').textContent = S.vatReg ? 'ราคาที่แนะนำ (รวม VAT ราคาที่ลูกค้าเห็น)' : 'ราคาที่แนะนำ';
+ $('recP').textContent = rec != null ? B(toShow(rec)) : '-';
+ const xr = rec != null ? markupAt(rec, q) : null;
+ $('recSub').innerHTML = rec != null ? `<span style="color:var(--mut);font-size:14px">คิดจากต้นทุนและกำไรที่ต้องการ</span><br>${S.vatReg ? `ก่อน VAT <b class="num">${B(rec, 2)}</b> · VAT ${fm(S.vatRate)}% <b class="num">${B(rec * S.vatRate / 100, 2)}</b><br>` : ''}กำไรก่อนภาษี <b>${P1(xr.pre)}</b> ของต้นทุนเต็ม = <b>${P1(xr.preS)}</b> ของราคาขาย<br>กำไรหลังภาษี <b>${P1(xr.post)}</b> ของต้นทุนเต็ม = <b>${P1(xr.postS)}</b> ของราคาขาย` : (priceModel(1, 1).den <= 0 ? 'ค่าธรรมเนียม % รวมกันสูงเกินไป ขึ้นราคาเท่าไหร่ก็ถูกหักหมด' : 'ลองเพิ่มยอดขายตามประมาณการ ลดต้นทุน ลด % ต้นทุนคงที่ที่สินค้านี้รับ หรือลดเป้าหมาย');
+ const net = rec != null ? rec : enteredToNet(S.price), m = priceModel(net, q), p0 = m.P0, u = x => q ? x / q : 0;
+ const paid = m.cust * (1 - m.d);
+ const vatU = paid - m.ne, othU = m.vcx - m.cogsU, cmU = m.ne - m.cogsU - othU - m.feeU, ebtU = cmU - u(m.F);
+ const C1 = 'var(--line)', C2 = 'var(--ink)', C3 = 'var(--mut)', C4 = 'var(--brn)', C5 = 'var(--sky)', C6 = 'light-dark(#c9b79c,#6b5a44)', C7 = 'var(--org)';
+ const parts = [['หัก ภาษีขาย VAT (ส่งสรรพากร)', vatU, C1], ['หัก ต้นทุนสินค้า (COGS)', m.cogsU, C2], ['หัก ต้นทุนผันแปรอื่นและตีกลับ', othU, C3], ['หัก ค่าธรรมเนียม %', m.feeU, C4], ['หัก ต้นทุนคงที่ที่เฉลี่ยมา', u(m.F), C5], ['หัก ภาษีเงินได้', u(p0.t), C6], [p0.np >= 0 ? 'กำไรสุทธิ' : 'ขาดทุนสุทธิ', u(p0.np), C7]];
+ const tot = parts.reduce((a, x) => a + Math.max(0, x[1]), 0) || 1;
+ $('stack').innerHTML = parts.filter(x => x[1] > .005).map(x => `<i style="width:${x[1] / tot * 100}%;background:${x[2]}" title="${x[0]}"></i>`).join('');
+ const pc = x => paid ? fm(x / paid * 100, 1) + '%' : '';
+ const ln = (lbl, val, col) => Math.abs(val) <= .005 && col ? '' : `<span>${col ? `<b style="background:${col}"></b>` : ''}${lbl}</span><span class="num${val < 0 ? ' neg' : ''}">${fm(val, 2)}</span><span class="num" style="color:var(--mut)">${pc(val)}</span>`;
+ const sub = (lbl, val) => `<span class="ks">${lbl}</span><span class="num ks${val < 0 ? ' neg' : ''}">${fm(val, 2)}</span><span class="num ks" style="color:var(--mut)">${pc(val)}</span>`;
+ $('keys').innerHTML = `<span style="color:var(--mut);font-size:13px">ลูกค้าจ่ายจริงต่อชิ้น${m.d ? ' (หลังส่วนลด)' : ''} ไปที่ไหนบ้าง</span><span></span><span></span>`
+  + sub('ราคาที่ลูกค้าจ่าย', paid)
+  + (S.vatReg ? ln(parts[0][0], vatU, C1) + sub('= ราคาขาย (ไม่รวม VAT)', m.ne) : '')
+  + ln(parts[1][0], m.cogsU, C2) + ln(parts[2][0], othU, C3) + ln(parts[3][0], m.feeU, C4)
+  + sub('= กำไรส่วนเกิน (Contribution Margin)', cmU)
+  + ln(parts[4][0], u(m.F), C5)
+  + sub('= กำไรก่อนภาษี', ebtU)
+  + ln(parts[5][0], u(p0.t), C6)
+  + sub(p0.np >= 0 ? '= กำไรสุทธิ' : '= ขาดทุนสุทธิ', u(p0.np)).replace('<span class="ks">', `<span class="ks"><b style="background:${C7}"></b>`);
+ const fcU = fullCostAt(m, q);
+ $('fullCost').innerHTML = `ต้นทุนเต็ม (Full Costing) คือการคิดต้นทุนต่อหน่วยให้รวมทุกอย่าง ทั้งต้นทุนผันแปรและต้นทุนคงที่ที่เฉลี่ยมา ไม่ใช่แค่ราคาทุนสินค้า ถ้าบวกกำไรจากราคาทุนสินค้าอย่างเดียว ร้านจะขาดทุนโดยไม่รู้ตัว<table><tr><td>ต้นทุนผันแปรต่อชิ้น (รวมของตีกลับ)</td><td class="r num">${fm(m.vcx, 2)}</td></tr><tr><td>ต้นทุนคงที่เฉลี่ยต่อชิ้น (${fm(m.F)} ÷ ${fm(q)} ชิ้น)</td><td class="r num">${fm(u(m.F), 2)}</td></tr><tr><td>ค่าธรรมเนียม % ที่ราคานี้${S.vatReg ? ' (ไม่รวม VAT)' : ''}</td><td class="r num">${fm(m.feeU, 2)}</td></tr><tr><th>ต้นทุนเต็มต่อหน่วย (Full Cost)</th><th class="num" style="text-align:right">${fm(fcU, 2)}</th></tr><tr><td>บวกกำไรก่อนภาษี</td><td class="r num">${fm(u(p0.ebt), 2)}</td></tr><tr><td>รายได้ต่อชิ้น (หลังส่วนลด ไม่รวม VAT)</td><td class="r num">${fm(m.ne, 2)}</td></tr>${m.d ? `<tr><td>บวกกลับส่วนลด ${fm(S.disc, 1)}% = ราคาป้ายก่อน VAT</td><td class="r num">${fm(m.net, 2)}</td></tr>` : ''}${S.vatReg ? `<tr><td>บวก VAT ${fm(S.vatRate)}% = ราคาป้ายรวม VAT</td><td class="r num">${fm(m.net * (1 + S.vatRate / 100), 2)}</td></tr>` : ''}</table>`;
+ const cp = N(S.comp);
+ if (cp > 0) {
+  const cn = S.vatReg ? cp / (1 + S.vatRate / 100) : cp, xc = markupAt(cn, q), evenShow = toShow(even);
+  $('compOut').innerHTML = `<p class="verdict ${xc.m.P0.np < 0 ? 'neg' : ''}">${xc.m.CM <= 0 ? 'ขายราคานี้ ขาดทุนทุกชิ้น' : xc.m.P0.np < 0 ? 'ขายราคานี้ ที่ยอดขายตามประมาณการยังขาดทุน' : 'ขายราคานี้ได้ และยังมีกำไร'}</p><div class="lines">${lines([['เท่ากับบวกกำไรหลังภาษี', P1(xc.post), xc.post < 0 ? 'neg' : ''], ['กำไรสุทธิต่อเดือน', B(xc.m.P0.np), xc.m.P0.np < 0 ? 'neg' : ''], ['ราคาขายขั้นต่ำของเรา', B(evenShow)], ['ต่างจากราคาที่แนะนำ', rec != null ? B(cp - toShow(rec), 2) : '-']])}</div>`;
+ } else $('compOut').innerHTML = '';
+ const xRec = rec != null ? markupAt(rec, q) : null, top = xRec && xRec.post != null ? xRec.post : S.markup / 100;
+ const mks = []; for (let k = 0; k <= 20 && k * .05 <= top + 1e-9; k++) mks.push(Math.round(k * 50) / 1000); mks.push(Math.round(mks.length * 50) / 1000);
+ const rowsP = mks.map(mk => ({mk, n: mk === 0 ? even : up(netForMarkup(mk, q)), tag: mk === 0 ? 'ราคาขายขั้นต่ำ' : ''})).filter(r => !(rec != null && r.n != null && Math.abs(r.n - rec) < .005));
+ if (S.price > 0) rowsP.push({n: enteredToNet(S.price), tag: 'ราคาที่ขายอยู่', now: 1});
+ if (cp > 0) { const cn = S.vatReg ? cp / (1 + S.vatRate / 100) : cp; rowsP.push({n: cn, tag: evenX != null && cn < evenX - .005 ? 'คู่แข่ง · ต่ำกว่าราคาขายขั้นต่ำของเรา' : 'คู่แข่ง', comp: 1}); }
+ if (rec != null) rowsP.push({n: rec, tag: S.mode === 'even' ? 'ราคาที่แนะนำ · ราคาขายขั้นต่ำ' : 'ราคาที่แนะนำ', rec: 1});
+ rowsP.sort((a, b) => (a.n ?? 1e12) - (b.n ?? 1e12));
+ $('lhint').textContent = 'คิดจากยอดขายตามประมาณการ แถวสีชมพูคือราคาที่แนะนำ แถวสีเขียวคือราคาที่ขายอยู่' + (cp > 0 ? ' แถวขอบสีน้ำตาลคือราคาคู่แข่ง' : '');
+ $('ladder').innerHTML = `<thead><tr><th>บวกกำไรหลังภาษี</th><th>ราคาขาย${S.vatReg ? ' (รวม VAT)' : ''}</th><th>ปริมาณขาย ณ จุดคุ้มทุน (ชิ้น)</th><th>กำไรสุทธิ (Net Profit) ต่อเดือน</th></tr></thead><tbody>${rowsP.map(r => { if (r.n == null) return `<tr><td>${fm((r.mk || 0) * 100)}%</td><td colspan="3" style="text-align:left">ไปไม่ถึง</td></tr>`; const x = markupAt(r.n, q), b = x.m.CM > 0 ? Math.ceil(x.m.F / x.m.CM - 1e-9) : null; return `<tr class="${r.rec ? 'rec' : r.now ? 'now' : r.comp ? 'comp' : ''}"><td class="num">${r.mk != null ? fm(r.mk * 100) + '%' : P1(x.post)}${r.tag ? `<span class="tag">${r.tag}</span>` : ''}</td><td class="num">${fm(toShow(r.n), 2)}</td><td class="num">${b != null ? fm(b) : 'ขาดทุนทุกชิ้น'}</td><td class="num${x.m.P0.np < 0 ? ' neg' : ''}">${fm(x.m.P0.np)}</td></tr>`; }).join('')}</tbody>`;
+ $('psay').innerHTML = lines([
+  ['ยอดขายตามประมาณการ', fm(q) + ' ชิ้น/เดือน'],
+  ['ต้นทุนคงที่ (Fixed Cost) ที่สินค้านี้รับ', B(m.F) + ` (${fm(S.fshare)}%)`],
+  ['ต้นทุนเต็มต่อหน่วย (Full Cost)', B(fcU, 2)],
+  ['ราคาขายขั้นต่ำ' + (S.vatReg ? ' (รวม VAT)' : ''), B(toShow(even))],
+  ['ราคาที่แนะนำ' + (S.vatReg ? ' (รวม VAT)' : ''), rec != null ? B(toShow(rec)) : '-'],
+  ['กำไรสุทธิต่อเดือนที่ราคานี้', B(p0.np), p0.np < 0 ? 'neg' : '']
+ ].concat(share < 1 ? [['ภาษีคิดจากกำไรของสินค้านี้อย่างเดียว เป็นการประมาณ']] : []));
+}
+
+/* ---------- multi ---------- */
+const pv = p => sum(p.vc);
+function calcMulti() {
+ const base = M(1, 1), v = S.vatRate / 100;
+ const rows = S.prods.filter(p => p.name !== '' || N(p.price) > 0).map(p => {
+  const price = N(p.price);
+  const net = S.vatReg ? (S.priceIncl ? price / (1 + v) : price) : price;
+  const d = p.disc === '' || p.disc == null ? base.d : N(p.disc) / 100, ne = net * (1 - d);
+  const cr = p.fee === '' || p.fee == null ? base.P : N(p.fee) / 100;
+  const rr = Math.min(N(p.retPct), 95) / 100, retU = rr > 0 ? rr / (1 - rr) * N(p.retLoss) : 0;
+  const vcx = pv(p) + retU, comm = ne * base.feeK * cr, vc = vcx + comm, cm = ne - vc, q = N(p.qty);
+  return {p, ne, comm, vcx, vc, cm, cmr: ne ? cm / ne : 0, sales: ne * q, cmT: cm * q, q};
+ });
+ const sales = rows.reduce((a, r) => a + r.sales, 0), cmT = rows.reduce((a, r) => a + r.cmT, 0), wcm = sales ? cmT / sales : 0, F = base.F;
+ const npK = k => { const s = sales * k, ebt = wcm * s - F; return ebt - monthTax(ebt, s); };
+ let beS = wcm > 0 ? F / wcm : null;
+ if (beS != null && isPerson() && sales > 0) { const k = bisect(k => npK(k), 0, 1e7); beS = k != null ? sales * k : null; }
+ let tS = null;
+ if (wcm > 0 && sales > 0) { const k = bisect(k => npK(k) - tgtNP(sales * k), 0, 1e7); if (k != null) tS = sales * k; }
+ const beR = beS != null && sales ? beS / sales : null, tR = tS != null && sales ? tS / sales : null;
+ rows.forEach(r => { r.share = sales ? r.sales / sales : 0; r.be = beR != null ? Math.ceil(r.q * beR - 1e-9) : null; r.tq = tR != null ? Math.ceil(r.q * tR - 1e-9) : null; r.low = r.cm > 0 && r.cmr < wcm / 2; });
+ const beSi = beR != null ? rows.reduce((a, r) => a + r.be * r.ne, 0) : null, tSi = tR != null ? rows.reduce((a, r) => a + r.tq * r.ne, 0) : null;
+ const ebt = cmT - F, t = monthTax(ebt, sales);
+ return {F, rows, sales, cmT, wcm, beS: beSi, tS: tSi, beR, mos: beSi != null && sales ? 1 - beSi / sales : null, ebt, t, np: ebt - t, best: rows.slice().sort((a, b) => b.cmr - a.cmr)[0], top: rows.slice().sort((a, b) => b.cmT - a.cmT)[0]};
+}
+let OPEN = -1, MX = null;
+function renderMulti() {
+ const am = $('addMsg'); if (am) am.hidden = S.prods.length < 500;
+ const X = calcMulti(), ok = X.wcm > 0; MX = X;
+ HEAD.multi = ok ? `ทั้งร้านต้องมีรายได้จากการขาย ${B(X.beS)} ต่อเดือนถึงจะคุ้มทุน` : 'สินค้าโดยรวมขายแล้วขาดทุน ต้องทบทวนราคาหรือต้นทุน';
+ const k = [['รายได้จากการขายตามประมาณการ (รวมทุกชนิด)', 'Budgeted Sales', B(X.sales)], ['อัตรากำไรส่วนเกินถัวเฉลี่ย', 'Weighted Average CM Ratio', P1(X.wcm)], ['รายได้จากการขาย ณ จุดคุ้มทุน', 'Break-even Sales', ok ? B(X.beS) : 'ขาดทุน'], ['รายได้จากการขาย ณ กำไรที่ต้องการ', 'Sales to Achieve Target Profit', X.tS != null ? B(X.tS) : ok ? 'ไปไม่ถึง' : '-'], ['กำไรสุทธิตามยอดขายประมาณการ', 'Net Profit', B(X.np)], ['ส่วนเกินที่ปลอดภัย', 'Margin of Safety', X.mos != null ? P1(X.mos) : '-']];
+ $('mkpis').innerHTML = k.map(x => `<div class="kpi"><span>${x[0]}<em class="en">(${x[1]})</em></span><strong class="num${x[0].startsWith('กำไรสุทธิ') && X.np < 0 ? ' neg' : ''}">${x[2]}</strong><small></small></div>`).join('');
+ setHead();
+ const mx = Math.max(1, ...X.rows.map(r => Math.abs(r.cmT)));
+ $('mbars').innerHTML = X.rows.map(r => `<div class="b"><span title="${esc(r.p.name)}">${esc(r.p.name || r.p.code)}</span><span class="t"><i class="${r.cmT < 0 ? 'n' : ''}" style="width:${Math.abs(r.cmT) / mx * 100}%"></i></span><span class="num" style="text-align:right">${fm(r.cmT)}</span></div>`).join('') || '<p>ยังไม่มีสินค้า</p>';
+ const loss = X.rows.filter(r => r.cm <= 0);
+ $('msay').innerHTML = lines([['ต้นทุนคงที่', B(X.F) + '/เดือน'], ['อัตรากำไรส่วนเกินถัวเฉลี่ย', P1(X.wcm)], ['รายได้จากการขาย ณ จุดคุ้มทุน (รวมทุกชนิด)', ok ? B(X.beS) + '/เดือน' : 'ขาดทุน']].concat(loss.length ? [[`<span class="neg">ขายแล้วขาดทุนทุกชิ้น: ${loss.map(r => esc(r.p.name || r.p.code)).join(' · ')}</span>`]] : []));
+ $('sampleNote').hidden = !S.sampleProds;
+ const H = ['รหัส', 'ชื่อสินค้า', 'ราคา/หน่วย', 'ยอดขายประมาณการ (ชิ้น)', 'ส่วนลด %', 'ต้นทุนผันแปร/หน่วย', '', 'ค่าธรรมเนียม %', 'ลบแถว'];
+ const by = new Map(X.rows.map(r => [r.p, r]));
+ const act = document.activeElement, keep = act && act.dataset && act.dataset.pf != null ? [act.dataset.p, act.dataset.pf, act.dataset.i, act.dataset.c, act.selectionStart] : null;
+ const cell = (i, f, val, cls = '', ph = '', w = '6.5em', t = 'number') => `<td><input type="${t === 'money' ? 'text' : t}" ${t !== 'text' ? 'inputmode="decimal"' : ''} class="${cls}${t === 'money' ? ' money' : ''}" data-p="${i}" data-pf="${f}" value="${esc(val)}" placeholder="${ph}" aria-label="${f}" style="width:${w}"></td>`;
+ $('mt').innerHTML = `<thead><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${S.prods.map((p, i) => { const r = by.get(p); const det = OPEN === i ? `<tr><td colspan="9" class="dbox"><b>ต้นทุนผันแปรต่อหน่วยของ ${esc(p.name || 'สินค้านี้')}</b><p class="hint vat" style="margin-top:6px">${vatHint()}</p><div class="dgrid"><div>${p.vc.map((x, j) => `<div class="li" style="grid-template-columns:minmax(0,1fr) 7.5em"><input type="text" aria-label="ชื่อรายการ" data-p="${i}" data-pf="vc" data-i="${j}" data-c="0" value="${esc(x[0])}" placeholder="อื่นๆ (กรอกเอง)"><div class="unit"><input type="text" inputmode="decimal" class="money" aria-label="จำนวน" data-p="${i}" data-pf="vc" data-i="${j}" data-c="1" value="${MV(x[1])}"><em>บาท</em></div></div>`).join('')}</div><div><div class="row"><label>ตีกลับกี่ % ของออเดอร์</label><div class="unit"><input type="number" inputmode="decimal" data-p="${i}" data-pf="retPct" value="${p.retPct}"><em>%</em></div></div><div class="row"><label>เสียหายต่อชิ้นที่ตีกลับ</label><div class="unit"><input type="text" inputmode="decimal" class="money" data-p="${i}" data-pf="retLoss" value="${MV(p.retLoss)}"><em>บาท</em></div></div>${RETWHY}<div class="tot"><span>รวมต้นทุนผันแปรต่อหน่วย</span><span class="num">${r ? B(r.vcx, 2) : '-'}</span></div>${r ? `<div class="lines" style="margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 12px">${lines([['รายได้ต่อชิ้น (หลังส่วนลด ไม่รวม VAT)', fm(r.ne, 2)], ['หัก ต้นทุนผันแปร', fm(r.vcx, 2)], ['หัก ค่าธรรมเนียม %', fm(r.comm, 2)], ['กำไรส่วนเกินต่อชิ้น', fm(r.cm, 2), r.cm < 0 ? 'neg' : '']])}</div>` : ''}${i > 0 ? `<p><button class="btn" type="button" data-copyprev="${i}">ใช้รายการเดียวกับสินค้าก่อนหน้า</button></p>` : ''}</div></div></td></tr>` : ''; return `<tr class="${OPEN === i ? 'open' : ''}">${cell(i, 'code', p.code, 'nm', '', '4.5em', 'text')}${cell(i, 'name', p.name, 'nm', 'ชื่อสินค้า', '12em', 'text')}${cell(i, 'price', MV(p.price), '', '', '6.5em', 'money')}${cell(i, 'qty', p.qty)}${cell(i, 'disc', p.disc, '', fm(S.disc, 1), '5.5em')}${cell(i, 'vcsum', MV(pv(p)), '', '', '6.5em', 'money')}<td><button class="det" type="button" data-open="${i}">${OPEN === i ? 'ปิด' : 'กรอกรายละเอียด'}</button></td>${cell(i, 'fee', p.fee, '', fm(sum(S.fees), 1), '5.5em')}<td><button class="x" type="button" aria-label="ลบสินค้าแถวนี้" title="ลบสินค้าแถวนี้" data-delp="${i}">×</button></td></tr>${det}`; }).join('')}</tbody>`;
+ { const hd = ['รหัส', 'ชื่อสินค้า', 'กำไรส่วนเกิน/หน่วย', 'อัตรากำไรส่วนเกิน', 'สัดส่วนการขาย', 'ปริมาณขาย ณ จุดคุ้มทุน (ชิ้น)', 'ปริมาณขาย ณ กำไรที่ต้องการ (ชิ้น)'];
+  const vals = X.rows.map(r => [[fm(r.cm, 2), r.cm < 0], [P1(r.cmr), r.low], [P1(r.share), 0], [r.be != null ? fm(r.be) : '-', 0], [r.tq != null ? fm(r.tq) : '-', 0]]);
+  const wd = [0, 1, 2, 3, 4].map(j => Math.max(1, ...vals.map(v => v[j][0].length)) + 1);
+  $('mr').innerHTML = `<thead><tr>${hd.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${X.rows.map((r, i) => `<tr class="${r.cm <= 0 ? 'lossrow' : ''}"><td class="l">${esc(r.p.code)}</td><td class="l">${esc(r.p.name)}</td>${vals[i].map((v, j) => `<td class="ctr"><span class="num rn${v[1] ? ' neg' : ''}" style="min-width:${wd[j]}ch">${v[0]}</span></td>`).join('')}</tr>`).join('') || '<tr><td colspan="7" class="l">ยังไม่มีสินค้า</td></tr>'}</tbody>`; }
+ if (keep) { const sel = `[data-p="${keep[0]}"][data-pf="${keep[1]}"]` + (keep[2] != null ? `[data-i="${keep[2]}"][data-c="${keep[3]}"]` : ''); const n = document.querySelector(sel); if (n) { n.focus(); if (n.classList.contains('money')) n.value = n.value.replace(/,/g, ''); try { if (keep[4] != null) n.setSelectionRange(keep[4], keep[4]); } catch (e) {} } }
+}
+
+/* ---------- copy results ---------- */
+function summaryText(tab) {
+ const head = 'สรุปผลจากเครื่องมือของเพจ EDUCO ACCOUNTING\n';
+ const shop = `ต้นทุนคงที่ ${B(C.F)}/เดือน · ค่าธรรมเนียม ${fm(C.P * 100, 2)}% · ส่วนลดเฉลี่ย ${fm(S.disc, 1)}% · ${S.vatReg ? 'จด VAT' : 'ไม่จด VAT'} · ภาษี ${({person: 'บุคคลธรรมดา', sme: 'นิติบุคคล SME', corp: 'นิติบุคคลทั่วไป', custom: 'อัตรา ' + S.taxRate + '%'})[S.taxType]}\n`;
+ if (tab === 'single') return head + 'จุดคุ้มทุนกรณีมีสินค้าชนิดเดียว\n' + shop + `ราคาขาย ${B(S.price)} (${form()}) · ยอดขายตามประมาณการ ${fm(S.qty)} ชิ้น\nต้นทุนผันแปรต่อชิ้น ${B(C.vcx, 2)} · กำไรส่วนเกินต่อชิ้น ${B(C.CM, 2)}\nปริมาณขาย ณ จุดคุ้มทุน ${C.ok ? fm(C.bep) + ' ชิ้น' : 'ขาดทุนทุกชิ้น'} · ส่วนเกินที่ปลอดภัย ${C.mos != null ? P1(C.mos) : '-'}\nกำไรสุทธิตามยอดขายประมาณการ ${B(C.P0.np)}/เดือน`;
+ if (tab === 'multi') return head + 'จุดคุ้มทุนกรณีมีสินค้าหลายชนิด\n' + shop + MX.rows.map(r => `- ${r.p.name}: ราคา ${B(N(r.p.price))} ขาย ${fm(r.q)} ชิ้น CM ${P1(r.cmr)}`).join('\n') + `\nรายได้จากการขาย ณ จุดคุ้มทุน ${MX.beS != null ? B(MX.beS) : 'ขาดทุน'}/เดือน · กำไรสุทธิตามยอดขายประมาณการ ${B(MX.np)}`;
+ return head + 'ตั้งราคาขาย\n' + shop + `ยอดขายตามประมาณการ ${fm(PR.q)} ชิ้น · ต้นทุนคงที่ที่สินค้านี้รับ ${fm(S.fshare)}%\nราคาขายขั้นต่ำ ${B(toShow(PR.even))} · ราคาที่แนะนำ ${PR.rec != null ? B(toShow(PR.rec)) : '-'}${S.vatReg ? ' (รวม VAT)' : ''}${N(S.comp) ? `\nราคาคู่แข่ง ${B(N(S.comp))}` : ''}`;
+}
+function toast(t) { const n = $('toast'); n.textContent = t; n.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => n.hidden = true, 2200); }
+
+function rebuild() { inputs(); placeCards(); render(); }
+
+/* ---------- events ---------- */
+document.addEventListener('input', e => {
+ const t = e.target, id = t.id;
+ if (t.dataset.k) { const row = S[t.dataset.k][+t.dataset.i]; row[+t.dataset.c] = t.dataset.c === '1' ? N(t.value) : t.value; return render(); }
+ if (t.dataset.pf) {
+  const p = S.prods[+t.dataset.p], f = t.dataset.pf; S.sampleProds = false;
+  if (f === 'vc') p.vc[+t.dataset.i][+t.dataset.c] = t.dataset.c === '1' ? N(t.value) : t.value;
+  else if (f === 'vcsum') { p.vc = [['ต้นทุนผันแปรรวม (กรอกยอดเดียว)', N(t.value)]].concat(BL()); }
+  else if (f === 'code' || f === 'name') p[f] = t.value;
+  else if (f === 'fee' || f === 'disc') p[f] = t.value === '' ? '' : N(t.value);
+  else p[f] = N(t.value);
+  renderMulti(); save(); return;
+ }
+ if (id === 'priceR' || id === 'qtyR') { const k = id === 'priceR' ? 'price' : 'qty'; S[k] = N(t.value); $(k).value = k === 'price' ? MV(S[k]) : S[k]; return render(); }
+ if (id === 'comp') { S.comp = t.value.replace(/,/g, ''); return render(); }
+ if (t.dataset.s) { S[t.dataset.s] = N(t.value); if (id === 'price' && $('priceR')) $('priceR').value = S.price; if (id === 'qty' && $('qtyR')) $('qtyR').value = S.qty; document.querySelectorAll(`[data-s="${t.dataset.s}"]`).forEach(n => { if (n !== t) n.value = n.classList.contains('money') ? MV(S[t.dataset.s]) : S[t.dataset.s]; }); return render(); }
+});
+document.addEventListener('focusin', e => { const n = e.target; if (n.classList && n.classList.contains('money') && n.value.includes(',')) { n.value = n.value.replace(/,/g, ''); n.select(); } });
+document.addEventListener('focusout', e => { const n = e.target; if (n.classList && n.classList.contains('money') && n.value.trim() !== '') n.value = MV(n.value); });
+document.addEventListener('change', e => {
+ if (e.target.name === 'pmode') { S.mode = e.target.value; render(); return; }
+ if (e.target.name === 'tgtType') { S.tgtType = e.target.value; rebuild(); return; }
+ const id = e.target.dataset && e.target.dataset.sel; if (!id) return;
+ S[id] = id === 'taxType' ? e.target.value : e.target.value === '1';
+ rebuild(); const n = $(id); if (n) n.focus();
+});
+document.addEventListener('click', e => {
+ const t = e.target.closest('button'); if (!t) return;
+ if (t.dataset.add) { S[t.dataset.add].push(['', 0, 1]); rebuild(); const l = document.querySelectorAll(`[data-k="${t.dataset.add}"][data-c="0"]`); l[l.length - 1]?.focus(); }
+ else if (t.dataset.del) { S[t.dataset.del].splice(+t.dataset.i, 1); rebuild(); }
+ else if (t.dataset.delp != null) { S.prods.splice(+t.dataset.delp, 1); OPEN = -1; S.sampleProds = false; render(); }
+ else if (t.dataset.open != null) { const i = +t.dataset.open; OPEN = OPEN === i ? -1 : i; renderMulti(); }
+ else if (t.dataset.copyprev != null) { const i = +t.dataset.copyprev, a = S.prods[i - 1], b = S.prods[i]; b.vc = clone(a.vc); b.retPct = a.retPct; b.retLoss = a.retLoss; render(); toast('คัดลอกรายการจากสินค้าก่อนหน้าแล้ว แก้เฉพาะตัวที่ต่างได้เลย'); }
+ else if (t.dataset.mode) { S.mode = t.dataset.mode; render(); }
+ else if (t.id === 'addP') { if (S.prods.length >= 500) { $('addMsg').hidden = false; return; } S.prods.push(PROD('', '', 0, 0, PVC(0, 0, 0, 0, 0))); OPEN = S.prods.length - 1; S.sampleProds = false; render(); const r = document.querySelectorAll('#mt tbody tr.open input'); r[1]?.focus(); }
+ else if (t.id === 'clearP') { S.prods = [PROD('', '', 0, 0, PVC(0, 0, 0, 0, 0))]; OPEN = 0; S.sampleProds = false; render(); document.querySelector('[data-pf="name"]')?.focus(); }
+ else if (t.id === 'reset') { S = clone(DEF); OPEN = -1; $('comp').value = ''; $('goalIn').dataset.m = ''; rebuild(); }
+ else if (t.dataset.copy) {
+  const txt = summaryText(t.dataset.copy), old = t.textContent;
+  const fallback = () => { $('copyText').value = txt; $('copyArea').hidden = false; $('copyText').select(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { t.textContent = 'คัดลอกแล้ว วางในแชตได้เลย'; setTimeout(() => t.textContent = old, 2200); }).catch(fallback); else fallback();
+ }
+ else if (t.id === 'copyClose') $('copyArea').hidden = true;
+ else if (t.id === 'copyNo') { navigator.clipboard?.writeText('0939694599').then(() => { t.textContent = 'คัดลอกแล้ว'; setTimeout(() => t.textContent = 'คัดลอกเบอร์', 1800); }).catch(() => { t.textContent = '0939694599'; }); }
+ else if (t.dataset.tab && TRIAL && t.dataset.tab !== 'single') {
+  const L = {multi:['ร้านมีสินค้าหลายตัว ทั้งร้านต้องขายได้เท่าไรถึงคุ้มทุน',['กรอกสินค้าได้หลายรายการ แต่ละตัวมีราคา ต้นทุน ส่วนลด และค่าธรรมเนียมของตัวเอง','รู้รายได้ ณ จุดคุ้มทุนของทั้งร้าน และแต่ละสินค้าต้องขายกี่ชิ้น','เห็นว่าสินค้าตัวไหนช่วยจ่ายต้นทุนคงที่ได้มาก ตัวไหนขายแล้วขาดทุน']],
+   price:['ควรตั้งราคาขายเท่าไรถึงได้กำไรตามเป้า',['เลือกตั้งราคาได้ 4 วิธี: กำไรเป็นบาท % ของราคาขาย % ของต้นทุนเต็ม หรือราคาขั้นต่ำที่ไม่ขาดทุน','ราคาที่แนะนำรวม VAT และหักค่าธรรมเนียมแพลตฟอร์มให้แล้ว','เทียบกับราคาคู่แข่ง และดูตารางราคาตามกำไร 0% ถึง 30%']]}[t.dataset.tab];
+  $('lockT').textContent = L[0]; $('lockL').innerHTML = L[1].map(x => '<li>' + esc(x) + '</li>').join('');
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t.dataset.tab && b.getAttribute('role') === 'tab'));
+  $('p-single').hidden = true; $('p-price').hidden = true; $('p-multi').hidden = true; $('p-lock').hidden = false;
+  document.querySelectorAll('.trial-only.band').forEach(n => { if (n.id !== 'p-lock') n.hidden = true; });
+ }
+ else if (t.dataset.tab) {
+  TAB = t.dataset.tab;
+  if (TRIAL) { $('p-lock').hidden = true; document.querySelectorAll('.trial-only.band').forEach(n => { if (n.id !== 'p-lock') n.hidden = false; }); }
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === TAB && b.getAttribute('role') === 'tab'));
+  $('p-single').hidden = TAB !== 'single'; $('p-price').hidden = TAB !== 'price'; $('p-multi').hidden = TAB !== 'multi';
+  setHead();
+  placeCards();
+  if (TAB === 'single') chart(C);
+ }
+});
+
+if (PRO) document.querySelectorAll('.free-only').forEach(n => n.remove());
+if (!TRIAL) document.querySelectorAll('.trial-only').forEach(n => n.remove());
+if (PRO || TRIAL) document.querySelectorAll('.sold-only').forEach(n => n.remove());
+else if (TAB !== 'single') document.querySelector('[role=tab][data-tab=single]').click();
+$('comp').value = S.comp ? MV(S.comp) : '';
+rebuild();
+const ro = new ResizeObserver(() => C && !$('p-single').hidden && chart(C)); ro.observe($('fig'));
+}
+</script>
+</body>
+</html>
